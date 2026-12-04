@@ -73,8 +73,8 @@ function paymentPage(title, message, status = 200, giftId = "", label = "FLOW", 
   const actions = {
     ok:`<a class="pf-button pf-ghost" href="/">Volver a Pasión Fútbol</a>`,
     pending:`<button class="pf-button" type="button" onclick="location.reload()">Actualizar el estado</button><a class="pf-button pf-ghost" href="/">Volver a la tienda</a>`,
-    fail:`<a class="pf-button" href="/#carrito">Volver a intentarlo</a><a class="pf-button pf-ghost" href="https://wa.me/56934974132">Escríbenos por WhatsApp</a>`,
-    error:`<button class="pf-button" type="button" onclick="location.reload()">Volver a consultar</button><a class="pf-button pf-ghost" href="https://wa.me/56934974132">Escríbenos por WhatsApp</a>`
+    fail:`<a class="pf-button" href="/#carrito">Volver a intentarlo</a><a class="pf-button pf-ghost" href="https://wa.me/56948427395">Escríbenos por WhatsApp</a>`,
+    error:`<button class="pf-button" type="button" onclick="location.reload()">Volver a consultar</button><a class="pf-button pf-ghost" href="https://wa.me/56948427395">Escríbenos por WhatsApp</a>`
   }[kind];
   const hint = {
     ok:"",
@@ -145,7 +145,7 @@ ${kind === "ok" ? `
   <div class="pf-actions pf-return">${actions}</div>` : `
   <div class="pf-hero"><span class="pf-icon">${statusIcons[kind]}</span><div><p class="pf-provider">Pago con ${provider}</p><h1>${escapeHtml(title)}</h1></div><p class="pf-lede">${escapeHtml(message)}</p></div>
 ${hint}<div class="pf-actions">${actions}</div>` }
-</main><footer><div class="pf-wrap">¿Dudas con tu compra? WhatsApp <a href="https://wa.me/56934974132">+56 9 3497 4132</a> · pasionfutbol.lat</div></footer>
+</main><footer><div class="pf-wrap">¿Dudas con tu compra? WhatsApp <a href="https://wa.me/56948427395">+56 9 4842 7395</a> · pasionfutbol.lat</div></footer>
 <script>
 document.querySelectorAll(".pf-book-cover").forEach(box => { const fit = () => { const rv = box.querySelector(".rv"); const page = rv && rv.querySelector(".page"); if (page) rv.style.transform = "scale(" + box.clientWidth / page.offsetWidth + ")"; }; fit(); addEventListener("resize", fit); });
 ${kind === "ok" ? 'try{localStorage.removeItem("pasionfutbol.lat:bag:v1")}catch(e){}' : ""}
