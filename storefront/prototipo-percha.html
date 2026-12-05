@@ -17,15 +17,15 @@ main{position:relative;width:min(100%,460px);min-height:100svh;margin:auto;paddi
 .hang{position:absolute;top:11%;left:50%;width:70%;height:84%;transform:translateX(-50%);transform-origin:50% 0}
 .hang.sway{animation:sway 1.4s cubic-bezier(.3,.7,.3,1)}
 @keyframes sway{0%{transform:translateX(-50%) rotate(0)}20%{transform:translateX(-50%) rotate(3deg)}45%{transform:translateX(-50%) rotate(-2deg)}70%{transform:translateX(-50%) rotate(.8deg)}100%{transform:translateX(-50%) rotate(0)}}
-.hook{position:absolute;z-index:3;top:-2px;left:50%;width:30%;transform:translateX(-50%);pointer-events:none}
-.shirt-cv{position:absolute;left:0;top:6%;width:100%;aspect-ratio:1;display:block;pointer-events:none;filter:drop-shadow(0 18px 20px #0000002e)}
+.hook{position:absolute;z-index:1;top:1px;left:50%;width:62%;transform:translateX(-50%);pointer-events:none;overflow:visible}
+.shirt-cv{z-index:2;position:absolute;left:0;top:6%;width:100%;aspect-ratio:1;display:block;pointer-events:none;filter:drop-shadow(0 18px 20px #0000002e)}
 .hook{will-change:transform}
 
 /* Colores (cada punto es una selección) */
-.swatches{position:absolute;z-index:4;right:22px;top:50%;display:flex;flex-direction:column;align-items:center;gap:14px;transform:translateY(-62%)}
-.swatches button{width:16px;height:16px;padding:0;border:0;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #0000001a;cursor:pointer;transition:transform .25s}
+.swatches{position:absolute;z-index:4;right:16px;top:64px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.swatches button{width:12px;height:12px;padding:0;border:0;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #0000001a;cursor:pointer;transition:transform .25s}
 .swatches button[aria-pressed="true"]{transform:scale(1.15);box-shadow:0 0 0 2.5px var(--bg),0 0 0 4px var(--c)}
-.swatch-name{writing-mode:vertical-rl;margin-top:6px;font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.swatch-name{display:none;writing-mode:vertical-rl;margin-top:6px;font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 
 .info{text-align:center;margin-top:6px}
 .count{font-size:10px;letter-spacing:.25em;color:var(--muted)}
@@ -59,19 +59,18 @@ h1{margin:6px 0 0;font-family:"Times New Roman",Georgia,serif;font-weight:400;fo
 .rack-head .brand{font-family:Helvetica,Arial,sans-serif;font-weight:900;font-style:italic;font-size:22px}
 .rack-head .brand b{color:#1f8f3a}
 .rack-head p{margin:4px 0 0;font-size:10px;letter-spacing:.25em;color:var(--muted);text-transform:uppercase}
-.rail-wrap{position:relative;flex:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.rail-wrap::-webkit-scrollbar{display:none}
-.rail{--top:16svh;position:relative;display:flex;align-items:flex-start;height:100%;min-width:max-content;padding:0 calc(50vw - 85px)}
-.rail::before{content:"";position:absolute;left:14px;right:14px;top:calc(var(--top) + 2px);height:5px;border-radius:3px;background:linear-gradient(#cfc9c0,#a7a097);box-shadow:0 2px 3px #0002}
-.rack-item{position:relative;width:170px;margin:0 -50px;margin-top:var(--top);padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 0;animation:rsway 4s ease-in-out infinite;animation-delay:var(--d,0s)}
-@keyframes rsway{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
-/* Cada camiseta es una malla 3D pintada en su canvas; el giro lo calcula el script */
-.rk-turn{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.rack-item.pull{z-index:300!important;animation:none}
+.rail-wrap{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.rail-wrap.grabbing{cursor:grabbing}
+.rail{--top:15svh;position:absolute;inset:0}
+.rod{position:absolute;left:-12px;right:-12px;top:calc(var(--top) - 3px);height:9px;border-radius:5px;background:linear-gradient(#f8f8f6,#cdcfd2 38%,#8b8e93 62%,#d3d5d8);box-shadow:0 10px 16px -6px #0005,0 1px 0 #fff8 inset}
+.rack-item{position:absolute;left:0;top:calc(var(--top) - 16px);width:170px;margin:0;padding:0;border:0;background:none;cursor:grab;transform-origin:50% 14px;will-change:transform;touch-action:none}
+.rack-item:focus-visible{outline-offset:-4px}
+.rk-turn{position:relative;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.rack-item.pull{z-index:900!important}
 .rack-item.pull .rk-turn{transform:translateY(12px) scale(1.12)}
-.rack-item svg{display:block;width:62%;margin:0 auto -6px;will-change:transform}
-.rack-item canvas{display:block;width:100%;aspect-ratio:1;pointer-events:none;filter:drop-shadow(0 10px 12px #0003)}
-.rack-item span{display:block;opacity:var(--o,0);transition:opacity .3s;margin-top:8px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.rack-item .hk{position:absolute;z-index:1;left:19%;top:9px;width:62%;overflow:visible;will-change:transform;pointer-events:none}
+.rack-item canvas{position:relative;z-index:2;display:block;width:100%;aspect-ratio:1;margin-top:22px;pointer-events:none;filter:drop-shadow(0 12px 12px #0003)}
+.rack-item span{display:block;opacity:var(--o,0);margin-top:4px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .rack-hint{margin:0 0 14px;text-align:center;font-size:11px;color:var(--muted)}
 .marquee{overflow:hidden;background:#3ee35f;color:#0d2a14;font-size:10px;font-weight:800;letter-spacing:.18em;white-space:nowrap;padding:7px 0 calc(7px + env(safe-area-inset-bottom))}
 .marquee div{display:inline-block;animation:marq 22s linear infinite}
@@ -93,7 +92,7 @@ button:focus-visible,.stage:focus-visible{outline:2px solid #3d7bff;outline-offs
 <body>
 <div class="rack intro" id="rack">
   <header class="rack-head"><div class="brand">YO VIVO <b>EL FÚTBOL</b></div><p>Nueva colección · Selecciones</p></header>
-  <div class="rail-wrap"><div class="rail" id="rail"></div></div>
+  <div class="rail-wrap" id="railWrap"><div class="rail" id="rail"><div class="rod"></div></div></div>
   <p class="rack-hint">Toca una camiseta para verla</p>
   <div class="marquee" aria-hidden="true"><div id="marq"></div></div>
 </div>
@@ -104,9 +103,7 @@ button:focus-visible,.stage:focus-visible{outline:2px solid #3d7bff;outline-offs
   <div class="stage" id="stage" tabindex="0" role="group" aria-label="Camiseta en percha. Desliza para girar">
     <div class="wire"></div>
     <div class="hang" id="hang">
-      <svg class="hook" id="hook" viewBox="0 0 120 40" fill="none" stroke="#8f887d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M60 2c-5 0-8 3-8 7 0 3 3 6 7 6v6"/><path d="M59 21 6 37h108z"/>
-      </svg>
+      <svg class="hook" id="hook" viewBox="0 0 160 70" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="chr" x1="0" x2="1"><stop offset="0" stop-color="#7d8086"/><stop offset=".45" stop-color="#f3f4f6"/><stop offset="1" stop-color="#8a8d93"/></linearGradient></defs><path d="M80 36V21c0-10-5-17-13-17-7 0-11 5-11 10" stroke="#00000030" stroke-width="5.2" transform="translate(1.4 1.8)"/><path d="M80 36V21c0-10-5-17-13-17-7 0-11 5-11 10" stroke="url(#chr)" stroke-width="3.6"/><path d="M80 42 20 58M80 42l60 16M20 58h120" style="stroke:color-mix(in srgb,var(--hc,#e9e6df) 52%,#000)" stroke-width="8.4" transform="translate(0 2.2)"/><path d="M80 42 20 58M80 42l60 16M20 58h120" style="stroke:var(--hc,#e9e6df)" stroke-width="6.4"/><path d="M80 41 26 55.5M80 41l54 14.5" stroke="#ffffff66" stroke-width="1.6"/><rect x="72" y="32" width="16" height="14" rx="5" style="fill:var(--hc,#e9e6df);stroke:color-mix(in srgb,var(--hc,#e9e6df) 52%,#000)" stroke-width="1"/></svg>
       <canvas class="shirt-cv" id="shirtCv" role="img" aria-label="Camiseta en percha"></canvas>
     </div>
   </div>
@@ -133,24 +130,28 @@ button:focus-visible,.stage:focus-visible{outline:2px solid #3d7bff;outline-offs
 // Nueva colección · Selecciones. id = producto de la tienda (mismas fotos y precio).
 // Fotos sin fondo: /pf-XXXX-frente-recorte.png y -espalda-recorte.png (recortadas con rembg).
 const shirts = [
-  { id:"pf-247764", team:"Argentina", color:"#7ec3f0", tone:"Celeste", player:"Messi 10" },
-  { id:"pf-247846", team:"Brasil",    color:"#f5d21c", tone:"Amarilla", player:"Neymar 10" },
-  { id:"pf-247780", team:"Chile",     color:"#d7262e", tone:"Roja", player:"" },
-  { id:"pf-247762", team:"Alemania",  color:"#1d2a4d", tone:"Marino", player:"Musiala 10" },
-  { id:"pf-247786", team:"Colombia",  color:"#f2c230", tone:"Amarilla", player:"James 10" },
-  { id:"pf-247792", team:"España",    color:"#efe6d2", tone:"Marfil", player:"Yamal 19" },
-  { id:"pf-247836", team:"Francia",   color:"#2fb5ad", tone:"Turquesa", player:"Mbappé 10" },
-  { id:"pf-247756", team:"Portugal",  color:"#b5121b", tone:"Roja", player:"Ronaldo 7" },
-  { id:"pf-247784", team:"Japón",     color:"#f7f7f5", tone:"Blanca", player:"Kubo 20" },
-  { id:"pf-247766", team:"Bélgica",   color:"#c3122f", tone:"Roja", player:"Doku 11" }
+  { id:"pf-247764", team:"Argentina", color:"#7ec3f0", tone:"Celeste", player:"Messi 10", sizes:["S","M","L","XL"] },
+  { id:"pf-247846", team:"Brasil",    color:"#f5d21c", tone:"Amarilla", player:"Neymar 10", sizes:["L","XL"] },
+  { id:"pf-247780", team:"Chile",     color:"#d7262e", tone:"Roja", player:"", sizes:["M"] },
+  { id:"pf-247762", team:"Alemania",  color:"#1d2a4d", tone:"Marino", player:"Musiala 10", sizes:["S","M","L","XL"] },
+  { id:"pf-247786", team:"Colombia",  color:"#f2c230", tone:"Amarilla", player:"James 10", sizes:["S","M","L","XL"] },
+  { id:"pf-247792", team:"España",    color:"#efe6d2", tone:"Marfil", player:"Yamal 19", sizes:["S","M","L","XL"] },
+  { id:"pf-247836", team:"Francia",   color:"#2fb5ad", tone:"Turquesa", player:"Mbappé 10", sizes:["S","M","L","XL"] },
+  { id:"pf-247756", team:"Portugal",  color:"#b5121b", tone:"Roja", player:"Ronaldo 7", sizes:["S","M","L","XL"] },
+  { id:"pf-247784", team:"Japón",     color:"#f7f7f5", tone:"Blanca", player:"Kubo 20", sizes:["S","M","L","XL"] },
+  { id:"pf-247766", team:"Bélgica",   color:"#c3122f", tone:"Roja", player:"Doku 11", sizes:["S","M","L","XL"] },
+  { id:"pf-247750", team:"Jamaica",   color:"#26262a", tone:"Negra", player:"Marley 10", sizes:["S","M","L","XL"] },
+  { id:"pf-247802", team:"Argelia",   color:"#1f8a4c", tone:"Verde", player:"Mahrez 7", sizes:["S","M","L","XL"] },
+  { id:"pf-247800", team:"Venezuela", color:"#e9e6df", tone:"Blanca", player:"Segovia 10", sizes:["S","L","XL"] },
+  { id:"pf-247782", team:"Francia",   color:"#cfe8dd", tone:"Blanca y menta", player:"Mbappé 10", sizes:["S","M","L"] },
+  { id:"pf-247760", team:"Portugal",  color:"#17171a", tone:"Negra y dorada", player:"Ronaldo 7", sizes:["S","M","L","XL"] },
+  { id:"pf-247748", team:"Portugal",  color:"#7dd0cf", tone:"Turquesa estampada", player:"Ronaldo 7", sizes:["S","M","L","XL"] },
+  { id:"pf-247796", team:"Francia",   color:"#1f3d8f", tone:"Azul", player:"Dembélé 7", sizes:["S","M","L","XL"] },
+  { id:"pf-247788", team:"Bélgica",   color:"#e98fb3", tone:"Rosada", player:"De Bruyne 7", sizes:["S","M"] }
 ];
 const allSizes = ["S","M","L","XL"];
 const sizeData = { S:"Pecho 50 cm · Largo 69 cm", M:"Pecho 53 cm · Largo 71 cm", L:"Pecho 56 cm · Largo 73 cm", XL:"Pecho 59 cm · Largo 75 cm" };
-const shirtInfo = {
-  "pf-247764":["S","M","L","XL"],"pf-247846":["L","XL"],"pf-247780":["M"],"pf-247762":["S","M","L","XL"],
-  "pf-247786":["S","M","L","XL"],"pf-247792":["S","M","L","XL"],"pf-247836":["S","M","L","XL"],
-  "pf-247756":["S","M","L","XL"],"pf-247784":["S","M","L","XL"],"pf-247766":["S","M","L","XL"]
-};
+const shirtInfo = Object.fromEntries(shirts.map(x => [x.id, x.sizes]));
 const bagKey = "pasionfutbol.lat:bag:v1";
 const price = 19990;
 
@@ -202,16 +203,30 @@ function extents(e) {
   e.ext = { xl, xr, top:top / h, bot:bot / h, h };
 }
 
-const VS = `attribute vec3 p;attribute vec3 n;attribute vec3 a;uniform mat4 mvp;uniform mat3 rot;
+const VS = `attribute vec3 p;attribute vec3 n;attribute vec3 a;
+uniform mat3 rot;uniform mat4 proj;uniform float ox[8];uniform float oz[8];uniform float flut;uniform float tm;
 varying vec2 uv;varying vec3 vn;varying float ao;
-void main(){uv=a.xy;ao=a.z;vn=rot*n;gl_Position=mvp*vec4(p,1.);}`;
+void main(){
+  uv=a.xy;ao=a.z;vn=rot*n;
+  float vm=clamp(a.y,0.,1.);
+  float t=vm*7.;int k=int(min(floor(t),6.));float f=t-float(k);
+  float dx=mix(ox[k],ox[k+1],f),dz=mix(oz[k],oz[k+1],f);
+  float low=smoothstep(.35,1.,vm);
+  vec3 q=rot*p;
+  q.x+=dx+flut*low*sin(p.x*15.+tm*6.+vm*9.)*.022;
+  q.z+=dz+flut*low*sin(p.x*11.-tm*5.+vm*7.)*.03;
+  gl_Position=proj*vec4(q+vec3(0.,0.,-2.9),1.);
+}`;
 const FS = `precision mediump float;uniform sampler2D tx;varying vec2 uv;varying vec3 vn;varying float ao;
 void main(){
   vec4 c=texture2D(tx,uv); if(c.a<.5) discard;
   vec3 N=normalize(vn);
   float d=dot(N,normalize(vec3(-.30,.42,.86)));
   float lit=(d*.5+.5)/.93;
-  float sh=.56+.44*clamp(lit,0.,1.08);
+  float sh=.48+.52*clamp(lit,0.,1.08);
+  float g=fract(sin(dot(floor(uv*380.),vec2(12.9898,78.233)))*43758.5453);
+  sh*=.965+.05*g;
+  sh*=1.-.14*smoothstep(.72,1.,uv.y);
   gl_FragColor=vec4(c.rgb*sh*ao,1.);
 }`;
 let prog, loc;
@@ -219,7 +234,8 @@ if (gl) {
   const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
   prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
   loc = { p:gl.getAttribLocation(prog, "p"), n:gl.getAttribLocation(prog, "n"), a:gl.getAttribLocation(prog, "a"),
-          mvp:gl.getUniformLocation(prog, "mvp"), rot:gl.getUniformLocation(prog, "rot"), tx:gl.getUniformLocation(prog, "tx") };
+          proj:gl.getUniformLocation(prog, "proj"), rot:gl.getUniformLocation(prog, "rot"), tx:gl.getUniformLocation(prog, "tx"),
+          ox:gl.getUniformLocation(prog, "ox"), oz:gl.getUniformLocation(prog, "oz"), flut:gl.getUniformLocation(prog, "flut"), tm:gl.getUniformLocation(prog, "tm") };
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.SCISSOR_TEST);
 }
 const sstep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -304,14 +320,15 @@ function meshFor(i) {
   return (meshes[i] = buildMesh(F, B));
 }
 
-const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; };
-function renderGL(m, yawDeg, S) {
-  const y = yawDeg * Math.PI / 180, c = Math.cos(y), s = Math.sin(y), f = 1 / Math.tan(11 * Math.PI / 180), n = .5, fa = 10, dist = 2.9;
-  const P = new Float32Array([f,0,0,0, 0,f,0,0, 0,0,(fa+n)/(n-fa),-1, 0,0,2*fa*n/(n-fa),0]);
-  const MV = new Float32Array([c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,-dist,1]);
+const ZERO8 = new Float32Array(8);
+const PROJ = (() => { const f = 1 / Math.tan(11 * Math.PI / 180), n = .5, fa = 10; return new Float32Array([f,0,0,0, 0,f,0,0, 0,0,(fa+n)/(n-fa),-1, 0,0,2*fa*n/(n-fa),0]); })();
+function renderGL(m, yawDeg, S, sw) {
+  const y = yawDeg * Math.PI / 180, c = Math.cos(y), s = Math.sin(y);
   gl.useProgram(prog); gl.viewport(0, 0, S, S); gl.scissor(0, 0, S, S);
   gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  gl.uniformMatrix4fv(loc.mvp, false, mul(P, MV)); gl.uniformMatrix3fv(loc.rot, false, new Float32Array([c,0,-s, 0,1,0, s,0,c]));
+  gl.uniformMatrix4fv(loc.proj, false, PROJ); gl.uniformMatrix3fv(loc.rot, false, new Float32Array([c,0,-s, 0,1,0, s,0,c]));
+  gl.uniform1fv(loc.ox, sw ? sw.ox : ZERO8); gl.uniform1fv(loc.oz, sw ? sw.oz : ZERO8);
+  gl.uniform1f(loc.flut, sw ? sw.flut : 0); gl.uniform1f(loc.tm, sw ? sw.t : 0);
   gl.uniform1i(loc.tx, 0); gl.activeTexture(gl.TEXTURE0);
   for (const h of [m.front, m.back]) {
     gl.bindBuffer(gl.ARRAY_BUFFER, h.vb); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, h.ib);
@@ -319,13 +336,13 @@ function renderGL(m, yawDeg, S) {
     gl.bindTexture(gl.TEXTURE_2D, h.tex); gl.drawElements(gl.TRIANGLES, h.count, gl.UNSIGNED_SHORT, 0);
   }
 }
-// Pinta la camiseta i, girada yawDeg, en un canvas 2D. Sin WebGL queda la foto plana de respaldo.
-function paint(cv, i, yawDeg) {
+// Pinta la camiseta i, girada yawDeg, en un canvas 2D. sw = estado de la tela (balanceo del bajo).
+function paint(cv, i, yawDeg, sw) {
   const ctx = cv.getContext("2d"), S = cv.width, m = meshFor(i);
   ctx.clearRect(0, 0, S, cv.height);
   if (m) {
     const R = Math.min(1024, Math.round(S * 1.5));
-    renderGL(m, yawDeg, R);
+    renderGL(m, yawDeg, R, sw);
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(glc, 0, glc.height - R, R, R, 0, 0, S, S);
   } else {
@@ -366,6 +383,7 @@ stage.addEventListener("keydown", e => {
 function pick(i, first = false) {
   const s = shirts[i];
   current = i;
+  hang.style.setProperty("--hc", s.color);
   loadImg(frontUrl(s)); loadImg(backUrl(s));
   angle = shown = Math.round(angle / 360) * 360; vel = 0; lastShown = NaN;
   if (!first) {
@@ -373,7 +391,7 @@ function pick(i, first = false) {
     hang.classList.remove("sway"); void hang.offsetWidth; hang.classList.add("sway");
   }
 
-  $("count").textContent = `${pad(i + 1)} / ${pad(shirts.length)}`;
+  $("count").textContent = `${pad(i + 1)} / ${pad(shirts.length)} · ${s.tone.toUpperCase()}`;
   $("title").textContent = s.team;
   $("price").textContent = money(price) + (s.player ? ` · ${s.player}` : "");
   $("desc").textContent = `Camiseta ${s.tone.toLowerCase()} de ${s.team}${s.player ? `, dorsal ${s.player.toUpperCase()}` : ""}. Tela liviana y respirable, insignia termosellada. Nueva colección Selecciones.`;
@@ -430,67 +448,170 @@ allSizes.forEach(v => {
   $("sizes").append(b);
 });
 /* ---------- Perchero ---------- */
-const hookSvg = '<svg viewBox="0 0 120 40" fill="none" stroke="#8f887d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M60 2c-5 0-8 3-8 7 0 3 3 6 7 6v6"/><path d="M59 21 6 37h108z"/></svg>';
+const hookSvg = '<svg viewBox="0 0 160 70" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="chr" x1="0" x2="1"><stop offset="0" stop-color="#7d8086"/><stop offset=".45" stop-color="#f3f4f6"/><stop offset="1" stop-color="#8a8d93"/></linearGradient></defs><path d="M80 36V21c0-10-5-17-13-17-7 0-11 5-11 10" stroke="#00000030" stroke-width="5.2" transform="translate(1.4 1.8)"/><path d="M80 36V21c0-10-5-17-13-17-7 0-11 5-11 10" stroke="url(#chr)" stroke-width="3.6"/><path d="M80 42 20 58M80 42l60 16M20 58h120" style="stroke:color-mix(in srgb,var(--hc,#e9e6df) 52%,#000)" stroke-width="8.4" transform="translate(0 2.2)"/><path d="M80 42 20 58M80 42l60 16M20 58h120" style="stroke:var(--hc,#e9e6df)" stroke-width="6.4"/><path d="M80 41 26 55.5M80 41l54 14.5" stroke="#ffffff66" stroke-width="1.6"/><rect x="72" y="32" width="16" height="14" rx="5" style="fill:var(--hc,#e9e6df);stroke:color-mix(in srgb,var(--hc,#e9e6df) 52%,#000)" stroke-width="1"/></svg>';
+/* =====================================================================
+   Física del perchero
+   - Las perchas se empujan entre sí sobre la barra (si mueves la 4 a la
+     izquierda, la 1, 2 y 3 se van empujando).
+   - Cada percha se mece como un péndulo según cómo la muevas.
+   - El bajo de cada camiseta es una cadena de resortes: se queda atrás,
+     oscila y se asienta, y ondula cuando hay movimiento.
+   ===================================================================== */
+const GAP = 54, N = shirts.length;
+let W = innerWidth, clock = 0;
 const items = [];
+const makeCloth = () => ({ d:new Float32Array(7), w:new Float32Array(7), z:new Float32Array(7), zw:new Float32Array(7), ox:new Float32Array(8), oz:new Float32Array(8), flut:0, t:0 });
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function stepCloth(c, dt, aM, vM, wind) {            // aM, vM: aceleración y velocidad en unidades del modelo
+  const n = 3, h = dt / n;
+  for (let q = 0; q < n; q++) for (let k = 0; k < 7; k++) {
+    const prev = k ? c.d[k - 1] : 0, m = Math.pow((k + 1) / 7, 1.3), om2 = 240 - 150 * (k / 7);
+    c.w[k] += (-om2 * (c.d[k] - prev) - 4.4 * c.w[k] - aM * m * .6 + wind * m) * h;
+    c.d[k] = clamp(c.d[k] + c.w[k] * h, -.32, .32);
+    const zt = clamp(vM * .05, -.07, .07) * m, pz = k ? c.z[k - 1] : 0;
+    c.zw[k] += (-90 * (c.z[k] - zt - pz * .6) - 5.5 * c.zw[k]) * h; c.z[k] += c.zw[k] * h;
+  }
+  for (let k = 0; k < 7; k++) { c.ox[k + 1] = c.d[k]; c.oz[k + 1] = c.z[k]; }
+  c.flut += (Math.min(1, Math.abs(vM) * .25) - c.flut) * Math.min(1, dt * 6);
+  c.t = clock;
+}
+
+const rail = $("rail"), railWrap = $("railWrap");
 shirts.forEach((s, i) => {
   const b = document.createElement("button");
-  b.type = "button"; b.className = "rack-item"; b.setAttribute("aria-label", `Ver camiseta ${s.team}`);
-  b.style.setProperty("--d", `${-i * 0.37}s`);
+  b.type = "button"; b.className = "rack-item"; b.style.setProperty("--hc", s.color); b.setAttribute("aria-label", `Ver camiseta ${s.team} ${s.tone.toLowerCase()}`);
   const turn = Object.assign(document.createElement("div"), { className: "rk-turn", innerHTML: hookSvg });
+  turn.firstElementChild.setAttribute("class", "hk");
   const cv = document.createElement("canvas"); cv.width = cv.height = Math.round(170 * dpr);
   turn.append(cv);
   b.append(turn, Object.assign(document.createElement("span"), { textContent: s.team }));
-  const it = { el:b, cv, hook:turn.querySelector("svg"), idx:i, cur:-88, base:-64, painted:NaN, pull:false, hover:false, vis:true };
+  const it = { el:b, cv, hook:turn.firstElementChild, idx:i, x:W / 2 + (i - 2) * GAP, px:0, vx:0, vEff:0, aS:0, phi:0, phid:0,
+               cur:-88, base:-64, painted:NaN, pull:false, hover:false, vis:true, cloth:makeCloth() };
+  it.px = it.x;
   b.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") it.hover = true; });
   b.addEventListener("pointerleave", () => (it.hover = false));
-  b.addEventListener("click", () => {
-    if (it.pull) return;
-    it.pull = true; b.classList.add("pull");       // se saca del perchero y gira de frente
-    setTimeout(() => { openDetail(i, cv); it.pull = false; b.classList.remove("pull"); }, 520);
-  });
+  b.addEventListener("click", e => { if (e.detail === 0) selectItem(it); });   // teclado
   items.push(it);
-  $("rail").append(b);
+  rail.append(b);
 });
-// Cada camiseta gira según su distancia al centro: de lado en los extremos (mostrando su lado izquierdo), de frente en el medio.
-const wrap = document.querySelector(".rail-wrap");
-function turnRack() {
-  const mid = innerWidth / 2;
+function selectItem(it) {
+  if (it.pull) return;
+  it.pull = true; it.el.classList.add("pull");       // se saca del perchero y gira de frente
+  setTimeout(() => { openDetail(it.idx, it.cv); it.pull = false; it.el.classList.remove("pull"); }, 520);
+}
+
+/* --- arrastre: una percha (empuja a las vecinas) o el riel entero --- */
+let grab = null, panning = false, ptr = null;
+railWrap.addEventListener("pointerdown", e => {
+  // Las cajas de las perchas se traslapan: se agarra la que está más cerca del dedo, no la que quedó encima.
+  const r0 = items[0].el.getBoundingClientRect();
+  let it = null;
+  if (e.clientY > r0.top - 6 && e.clientY < r0.bottom) {
+    let best = 70;
+    for (const q of items) { const dd = Math.abs(q.x - e.clientX); if (dd < best) { best = dd; it = q; } }
+  }
+  railWrap.setPointerCapture(e.pointerId);
+  ptr = { id:e.pointerId, x:e.clientX, startX:e.clientX, moved:false, v:0, t:performance.now() };
+  if (it) { grab = it; it.off = it.x - e.clientX; it.vx = 0; } else { panning = true; items.forEach(q => (q.vx = 0)); }
+  railWrap.classList.add("grabbing");
+});
+railWrap.addEventListener("pointermove", e => {
+  if (!ptr || e.pointerId !== ptr.id) return;
+  const now = performance.now(), dtm = Math.max(1, now - ptr.t) / 1000, dx = e.clientX - ptr.x;
+  if (!ptr.moved && Math.abs(e.clientX - ptr.startX) > 6) ptr.moved = true;
+  if (!ptr.moved) return;
+  ptr.v += (dx / dtm - ptr.v) * .5; ptr.x = e.clientX; ptr.t = now;
+  if (grab) {
+    const g = grab.idx;
+    grab.x = clamp(e.clientX + grab.off, -g * GAP - 400, W + (N - 1 - g) * GAP + 400);
+  } else if (panning) shiftAll(dx);
+});
+function shiftAll(dx) {
+  const first = items[0], last = items[N - 1];
+  const maxR = W / 2 + GAP / 2 - first.x, maxL = W / 2 - GAP / 2 - last.x;   // el riel termina cuando la primera/última llega al centro
+  dx = clamp(dx, maxL, maxR);
+  for (const q of items) q.x += dx;
+}
+const release = e => {
+  if (!ptr || e.pointerId !== ptr.id) return;
+  const tap = !ptr.moved, v = clamp(ptr.v, -2600, 2600);
+  if (grab) { if (tap) selectItem(grab); else grab.vx = v; }
+  else if (panning && !tap) items.forEach(q => (q.vx = v));
+  grab = null; panning = false; ptr = null; railWrap.classList.remove("grabbing");
+};
+railWrap.addEventListener("pointerup", release);
+railWrap.addEventListener("pointercancel", release);
+
+function stepRack(dt) {
+  for (const it of items) { it.px = it.x; if (it !== grab) { it.x += it.vx * dt; it.vx *= Math.exp(-2.4 * dt); if (Math.abs(it.vx) < 5) it.vx = 0; } }
+  if (!grab && !panning) {                                   // el riel tiene tope: la primera/última no pasa del centro
+    const hi = items[0].x - (W / 2 + GAP / 2), lo = (W / 2 - GAP / 2) - items[N - 1].x;
+    if (hi > 0) for (const q of items) { q.x -= hi; q.vx = Math.min(q.vx, 0) * .3; }
+    else if (lo > 0) for (const q of items) { q.x += lo; q.vx = Math.max(q.vx, 0) * .3; }
+  }
+  // choques: una percha empuja a la siguiente (la que está agarrada no cede)
+  for (let j = 1; j < N; j++) {
+    const a = items[j - 1], b = items[j];
+    if (b === grab) continue;
+    if (b.x < a.x + GAP) { b.x = a.x + GAP; b.vx = Math.max(b.vx, a.vx * .94); }
+  }
+  for (let j = N - 2; j >= 0; j--) {
+    const a = items[j], b = items[j + 1];
+    if (a === grab) continue;
+    if (a.x > b.x - GAP) { a.x = b.x - GAP; a.vx = Math.min(a.vx, b.vx * .94); }
+  }
   for (const it of items) {
-    const r = it.el.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid), t = Math.min(1, d / 150);
-    it.base = -t * 64;
-    it.vis = r.right > -120 && r.left < innerWidth + 120;
-    it.el.style.setProperty("--o", (1 - t).toFixed(2));
-    it.el.style.zIndex = String(100 - Math.round(d / 10));
+    const v = (it.x - it.px) / dt, a = (v - it.vEff) / dt;
+    it.vEff += (v - it.vEff) * Math.min(1, dt * 30);
+    it.aS += (clamp(a, -22000, 22000) - it.aS) * Math.min(1, dt * 16);
+    // péndulo de la percha
+    it.phid += (-26 * it.phi - 2.4 * it.phid - it.aS * .0011) * dt;
+    it.phi = clamp(it.phi + it.phid * dt, -.5, .5);
+    // tela: bajo que se queda atrás y ondula
+    stepCloth(it.cloth, dt, it.aS / 151, it.vEff / 151, Math.sin(clock * .9 + it.idx * 1.3) * 4);
+    if (it === grab) it.vx += (v - it.vx) * .4;
   }
 }
-addEventListener("scroll", () => {}, { passive:true });
-wrap.addEventListener("scroll", turnRack, { passive: true });
-addEventListener("resize", () => { turnRack(); sizeDetail(); });
-function tick() {
+
+const detailCloth = makeCloth();
+let prevShown = 0, shownVel = 0;
+function tick(now) {
+  const dt = Math.min(1 / 30, Math.max(1 / 240, ((now || performance.now()) - (tick.last || now)) / 1000 || 1 / 60));
+  tick.last = now; clock += dt;
+  const inDetail = document.body.classList.contains("detail");
+  if (!inDetail) stepRack(dt);
+  const mid = W / 2;
   for (const it of items) {
+    const d = Math.abs(it.x - mid), t = Math.min(1, d / 150);
+    it.vis = it.x + 120 > 0 && it.x - 120 < W;
+    it.base = -t * 64;
+    it.el.style.transform = `translate3d(${(it.x - 85).toFixed(2)}px,0,0) rotate(${it.phi.toFixed(4)}rad)`;
     if (!it.vis) continue;
-    const tg = it.pull || it.hover ? 0 : it.base, diff = tg - it.cur;
-    it.cur = Math.abs(diff) > .04 ? it.cur + diff * .14 : tg;
-    if (it.cur !== it.painted || dirty) { paint(it.cv, it.idx, it.cur); it.painted = it.cur; hookTurn(it.hook, it.cur); }
+    const tg = (it.pull || it.hover ? 0 : it.base) - clamp(it.vEff * .012, -10, 10), diff = tg - it.cur;
+    it.cur = Math.abs(diff) > .04 ? it.cur + diff * Math.min(1, dt * 9) : tg;
+    it.el.style.zIndex = String(100 - Math.round(d / 8));
+    it.el.style.setProperty("--o", (1 - t).toFixed(2));
+    if (!inDetail) { paint(it.cv, it.idx, it.cur, it.cloth); hookTurn(it.hook, it.cur); }
   }
-  if (document.body.classList.contains("detail")) {
+  if (inDetail) {
     if (!dragging) {                                   // resorte: queda de frente o de espalda con un pequeño rebote
       vel = (vel + (angle - shown) * .10) * .80; shown += vel;
       if (Math.abs(angle - shown) < .05 && Math.abs(vel) < .05) { shown = angle; vel = 0; }
     }
-    if (shown !== lastShown || dirty || lastDetail !== current) {
-      sizeDetail(); paint(shirtCv, current, shown); hookTurn(hook, shown, "translateX(-50%) ");
-      const a = ((shown % 360) + 360) % 360; $("side").textContent = a > 90 && a < 270 ? "Espalda" : "Frente";
-      lastShown = shown; lastDetail = current;
-    }
+    const w = (shown - prevShown) / dt; shownVel += (w - shownVel) * Math.min(1, dt * 20);
+    const alpha = (w - (stepRack.pw || 0)) / dt; stepRack.pw = w;
+    prevShown = shown;
+    stepCloth(detailCloth, dt, clamp(-alpha * .0035, -40, 40), shownVel * .004, Math.sin(clock * .9) * 4);
+    sizeDetail(); paint(shirtCv, current, shown, detailCloth); hookTurn(hook, shown, "translateX(-50%) ");
+    const a = ((shown % 360) + 360) % 360; $("side").textContent = a > 90 && a < 270 ? "Espalda" : "Frente";
   }
   dirty = false;
   requestAnimationFrame(tick);
 }
+addEventListener("resize", () => { W = innerWidth; sizeDetail(); });
 shirts.forEach(s => loadImg(frontUrl(s)));
 shirts.forEach(s => loadImg(backUrl(s)));
-turnRack();
-requestAnimationFrame(() => { $("rack").classList.remove("intro"); tick(); });
+requestAnimationFrame(t => { $("rack").classList.remove("intro"); tick(t); });
 $("marq").textContent = "YO VIVO EL FÚTBOL · NUEVA COLECCIÓN · SELECCIONES · ENVÍO GRATIS EN LA RM · ".repeat(6);
 
 // La camiseta tocada "vuela" desde el perchero hasta el centro (técnica FLIP).
