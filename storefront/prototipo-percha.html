@@ -67,13 +67,20 @@ h1{margin:6px 0 0;font-family:"Times New Roman",Georgia,serif;font-weight:400;fo
 .rack-head p{margin:4px 0 0;font-size:10px;letter-spacing:.25em;color:var(--muted);text-transform:uppercase}
 .rail-wrap{position:relative;flex:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .rail-wrap::-webkit-scrollbar{display:none}
-.rail{--top:16svh;position:relative;display:flex;align-items:flex-start;height:100%;min-width:max-content;padding:0 40px}
+.rail{--top:16svh;position:relative;display:flex;align-items:flex-start;height:100%;min-width:max-content;padding:0 calc(50vw - 85px)}
 .rail::before{content:"";position:absolute;left:14px;right:14px;top:calc(var(--top) + 2px);height:5px;border-radius:3px;background:linear-gradient(#cfc9c0,#a7a097);box-shadow:0 2px 3px #0002}
-.rack-item{position:relative;width:170px;margin:0 -34px;padding:0;border:0;background:none;cursor:pointer;margin-top:var(--top);transform-origin:50% 0;transition:transform .35s,filter .35s,opacity .35s}
+.rack-item{position:relative;width:170px;margin:0 -56px;margin-top:var(--top);padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 0;animation:rsway 4s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes rsway{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
+/* De lado en el perchero; gira de frente al acercarse al centro, al pasar el dedo o al tocarla */
+.rk-turn{transform:perspective(900px) rotateY(var(--ry,72deg)) translateZ(var(--tz,0px));transform-origin:50% 0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.rail-wrap.scrolling .rk-turn{transition:transform .12s linear}
+.rack-item:hover .rk-turn,.rack-item:focus-visible .rk-turn,.rack-item.pull .rk-turn{--ry:0deg!important;--tz:40px}
+.rack-item.pull{z-index:3;animation:none}
+.rack-item.pull .rk-turn{transform:perspective(900px) rotateY(0) translateY(12px) scale(1.12);transition-duration:.45s}
 .rack-item svg{display:block;width:62%;margin:0 auto -6px}
 .rack-item img{display:block;width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 10px 12px #0003)}
-.rack-item:hover,.rack-item:focus-visible{transform:rotate(-2deg) translateY(4px);z-index:2}
-.rack-item span{display:block;margin-top:8px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.rack.intro .rk-turn{--ry:90deg!important;transition:none}
+.rack-item span{display:block;opacity:var(--o,0);transition:opacity .3s;margin-top:8px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .rack-hint{margin:0 0 14px;text-align:center;font-size:11px;color:var(--muted)}
 .marquee{overflow:hidden;background:#3ee35f;color:#0d2a14;font-size:10px;font-weight:800;letter-spacing:.18em;white-space:nowrap;padding:7px 0 calc(7px + env(safe-area-inset-bottom))}
 .marquee div{display:inline-block;animation:marq 22s linear infinite}
@@ -93,7 +100,7 @@ button:focus-visible,.stage:focus-visible{outline:2px solid #3d7bff;outline-offs
 </style>
 </head>
 <body>
-<div class="rack" id="rack">
+<div class="rack intro" id="rack">
   <header class="rack-head"><div class="brand">YO VIVO <b>EL FÚTBOL</b></div><p>Nueva colección · Selecciones</p></header>
   <div class="rail-wrap"><div class="rail" id="rail"></div></div>
   <p class="rack-hint">Toca una camiseta para verla</p>
@@ -278,11 +285,37 @@ const hookSvg = '<svg viewBox="0 0 120 40" fill="none" stroke="#8f887d" stroke-w
 shirts.forEach((s, i) => {
   const b = document.createElement("button");
   b.type = "button"; b.className = "rack-item"; b.setAttribute("aria-label", `Ver camiseta ${s.team}`);
-  b.innerHTML = hookSvg;
-  b.append(img(`/${s.id}-frente-recorte.png`, ""), Object.assign(document.createElement("span"), { textContent: s.team }));
-  b.addEventListener("click", () => openDetail(i, b));
+  b.style.setProperty("--d", `${-i * 0.37}s`);
+  const turn = Object.assign(document.createElement("div"), { className: "rk-turn", innerHTML: hookSvg });
+  turn.append(img(`/${s.id}-frente-recorte.png`, ""));
+  b.append(turn, Object.assign(document.createElement("span"), { textContent: s.team }));
+  b.addEventListener("click", () => {
+    if (b.classList.contains("pull")) return;
+    b.classList.add("pull");                       // se saca del perchero y gira de frente
+    setTimeout(() => { openDetail(i, b); b.classList.remove("pull"); }, 480);
+  });
   $("rail").append(b);
 });
+// Cada camiseta gira según su distancia al centro: de lado en los extremos, de frente en el medio.
+const wrap = document.querySelector(".rail-wrap");
+function turnRack() {
+  const mid = innerWidth / 2;
+  for (const b of $("rail").children) {
+    const r = b.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid);
+    const t = Math.min(1, d / 150);
+    b.style.setProperty("--ry", `${(t * 72).toFixed(1)}deg`);
+    b.style.setProperty("--o", (1 - t).toFixed(2));
+    b.style.zIndex = String(100 - Math.round(d / 10));
+  }
+}
+let scrollTimer;
+wrap.addEventListener("scroll", () => {
+  wrap.classList.add("scrolling"); turnRack();
+  clearTimeout(scrollTimer); scrollTimer = setTimeout(() => wrap.classList.remove("scrolling"), 120);
+}, { passive: true });
+addEventListener("resize", turnRack);
+// Entrada: el perchero aparece con todas de lado y se van girando
+requestAnimationFrame(() => { turnRack(); setTimeout(() => $("rack").classList.remove("intro"), 60); });
 $("marq").textContent = "YO VIVO EL FÚTBOL · NUEVA COLECCIÓN · SELECCIONES · ENVÍO GRATIS EN LA RM · ".repeat(6);
 
 // La camiseta tocada "vuela" desde el perchero hasta el centro (técnica FLIP).
