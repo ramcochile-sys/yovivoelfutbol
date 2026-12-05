@@ -32,7 +32,7 @@ En **Settings → Environment Variables** del proyecto:
 | `WHATSAPP_TOKEN` | El token permanente del paso 1.4 |
 | `WHATSAPP_PHONE_NUMBER_ID` | WhatsApp → Configuración de la API → "Identificador del número de teléfono" |
 | `WHATSAPP_APP_SECRET` | Configuración de la app → Básica → Clave secreta de la app |
-| `WHATSAPP_VERIFY_TOKEN` | Un texto largo que inventes, por ejemplo `pasion-futbol-8f3k2` |
+| `WHATSAPP_VERIFY_TOKEN` | Un texto largo que inventes, por ejemplo `yovivo-8f3k2` |
 | `WHATSAPP_BOT_ACTIVO` | Opcional. `0` apaga las respuestas automáticas: los mensajes se guardan igual en el panel |
 | `WHATSAPP_PAUSA_HORAS` | Opcional. Horas que el asistente queda en pausa al pasar un chat a una persona (12 por defecto) |
 

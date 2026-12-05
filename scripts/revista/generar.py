@@ -1,8 +1,8 @@
 """Genera la revista de regalo de Yo vivo el fútbol.
 
 Lee datos.json y produce:
-  - Pasion-Futbol-1/worker/revista.html  (páginas + estilos; la tienda la muestra como libro interactivo)
-  - Pasion-Futbol-1/worker/Revista_Pasion_Futbol.pdf  (la misma revista para descargar)
+  - yo-vivo-el-futbol/worker/revista.html  (páginas + estilos; la tienda la muestra como libro interactivo)
+  - yo-vivo-el-futbol/worker/Revista_Yo_Vivo_El_Futbol.pdf  (la misma revista para descargar)
 
 Uso (desde la raíz del repo):  python3 scripts/revista/generar.py
 Requiere Playwright con Chromium para el PDF.
@@ -15,8 +15,8 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DATA = json.loads((ROOT / "scripts/revista/datos.json").read_text())
-OUT_HTML = ROOT / "Pasion-Futbol-1/worker/revista.html"
-OUT_PDF = ROOT / "Pasion-Futbol-1/worker/Revista_Pasion_Futbol.pdf"
+OUT_HTML = ROOT / "yo-vivo-el-futbol/worker/revista.html"
+OUT_PDF = ROOT / "yo-vivo-el-futbol/worker/Revista_Yo_Vivo_El_Futbol.pdf"
 
 e = html.escape
 
@@ -170,7 +170,7 @@ def build_pages():
     pages = []
 
     pages.append(f'''<section class="page cover">{PITCH}
-<div class="mast"><img src="/pasion-futbol.jpg" alt=""><span>Yo vivo <strong>el fútbol</strong></span></div>
+<div class="mast"><img src="/yo-vivo-el-futbol.jpg" alt=""><span>Yo vivo <strong>el fútbol</strong></span></div>
 <div class="issue">Revista oficial · {e(d["edicionCorta"])} · {e(d["edicion"])}</div>
 <h1>La estrella<span>35</span></h1>
 <p class="kicker">Colo-Colo es campeón de Chile. Además: los {games} resultados de la semana en Europa y las probabilidades de cada partido que viene.</p>
@@ -256,7 +256,7 @@ def build_pages():
 <div class="note">¿Un problema con tu pedido o la talla? Escríbenos por WhatsApp al +56 9 3497 4132 y lo resolvemos contigo.</div>
 {folio(11, "Yo vivo el fútbol")}</section>''')
     pages.append(f'''<section class="page back">
-<div class="mast" style="display:flex;align-items:center;gap:3mm"><img src="/pasion-futbol.jpg" alt="" style="width:12mm;height:12mm;border-radius:50%;object-fit:cover;object-position:50% 30%"><span class="display" style="font-size:17pt;font-style:italic;text-transform:uppercase">Yo vivo el fútbol</span></div>
+<div class="mast" style="display:flex;align-items:center;gap:3mm"><img src="/yo-vivo-el-futbol.jpg" alt="" style="width:12mm;height:12mm;border-radius:50%;object-fit:cover;object-position:50% 30%"><span class="display" style="font-size:17pt;font-style:italic;text-transform:uppercase">Yo vivo el fútbol</span></div>
 <h2>Tu próxima camiseta te espera</h2>
 <div class="offers">
 <div><b>20%</b><span>de descuento llevando 2 camisetas.</span></div>
@@ -277,7 +277,7 @@ def main():
     from playwright.sync_api import sync_playwright
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
-        for name in ["barlow-condensed-latin-800-normal.woff2", "dm-sans-latin-wght-normal.woff2", "pasion-futbol.jpg"]:
+        for name in ["barlow-condensed-latin-800-normal.woff2", "dm-sans-latin-wght-normal.woff2", "yo-vivo-el-futbol.jpg"]:
             shutil.copy(ROOT / "storefront" / name, tmp / name)
         doc = ('<!doctype html><html lang="es-CL"><meta charset="utf-8"><style>@page{size:148mm 210mm;margin:0}'
                'html,body{margin:0}.rv .page{break-after:page}</style>' + fragment.replace('url("/', 'url("./').replace('src="/', 'src="./') + "</html>")

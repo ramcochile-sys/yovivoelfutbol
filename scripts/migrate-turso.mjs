@@ -1,9 +1,9 @@
-// Aplica las migraciones de Pasion-Futbol-1/drizzle a Turso (una sola vez cada una).
+// Aplica las migraciones de yo-vivo-el-futbol/drizzle a Turso (una sola vez cada una).
 // Uso:  vercel env pull .env.local && node --env-file=.env.local scripts/migrate-turso.mjs
 import { readdir, readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
-export async function applyMigrations(client, dir = "Pasion-Futbol-1/drizzle", log = console.log) {
+export async function applyMigrations(client, dir = "yo-vivo-el-futbol/drizzle", log = console.log) {
   await client.execute("CREATE TABLE IF NOT EXISTS _migrations (name TEXT PRIMARY KEY NOT NULL, applied_at INTEGER NOT NULL)");
   const done = new Set((await client.execute("SELECT name FROM _migrations")).rows.map(row => row[0]));
   const files = (await readdir(dir)).filter(name => /^\d+_.+\.sql$/.test(name)).sort();

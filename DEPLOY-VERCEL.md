@@ -11,7 +11,7 @@ git add package.json package-lock.json && git commit -m "Agrega dependencias par
 
 ## 2. Crear el proyecto y el almacenamiento
 
-1. En vercel.com: **Add New → Project** e importa `ramcochile-sys/pasionfutbol`. No cambies el preset ("Other"); `vercel.json` ya define el build.
+1. En vercel.com: **Add New → Project** e importa `ramcochile-sys/yovivoelfutbol`. No cambies el preset ("Other"); `vercel.json` ya define el build.
 2. En el proyecto, pestaña **Storage**:
    - **Turso** (Marketplace): conéctalo. Crea solo `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN`.
    - **Blob**: créalo con acceso **Private**. No se puede cambiar después, y los pedidos guardan datos personales de clientes.
