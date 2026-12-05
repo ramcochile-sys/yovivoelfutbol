@@ -145,10 +145,10 @@ ${kind === "ok" ? `
   <div class="pf-actions pf-return">${actions}</div>` : `
   <div class="pf-hero"><span class="pf-icon">${statusIcons[kind]}</span><div><p class="pf-provider">Pago con ${provider}</p><h1>${escapeHtml(title)}</h1></div><p class="pf-lede">${escapeHtml(message)}</p></div>
 ${hint}<div class="pf-actions">${actions}</div>` }
-</main><footer><div class="pf-wrap">¿Dudas con tu compra? WhatsApp <a href="https://wa.me/56948427395">+56 9 4842 7395</a> · pasionfutbol.lat</div></footer>
+</main><footer><div class="pf-wrap">¿Dudas con tu compra? WhatsApp <a href="https://wa.me/56948427395">+56 9 4842 7395</a> · sport.badreason.cl</div></footer>
 <script>
 document.querySelectorAll(".pf-book-cover").forEach(box => { const fit = () => { const rv = box.querySelector(".rv"); const page = rv && rv.querySelector(".page"); if (page) rv.style.transform = "scale(" + box.clientWidth / page.offsetWidth + ")"; }; fit(); addEventListener("resize", fit); });
-${kind === "ok" ? 'try{localStorage.removeItem("pasionfutbol.lat:bag:v1")}catch(e){}' : ""}
+${kind === "ok" ? 'try{localStorage.removeItem("sport.badreason.cl:bag:v1")}catch(e){}' : ""}
 </script></body></html>`, status);
 }
 
@@ -310,7 +310,7 @@ async function magazinePage(request, env, pathname) {
 async function notifyPaidOrder(env, record) {
   if (!env.RESEND_API_KEY || record.notifiedAt) return;
   const to = String(env.PEDIDOS_CORREO_PARA || "ramcochile@gmail.com,antutito93@gmail.com").split(",").map(value => value.trim()).filter(Boolean);
-  const from = env.PEDIDOS_CORREO_DE || "Yo vivo el fútbol <pedidos@pasionfutbol.lat>";
+  const from = env.PEDIDOS_CORREO_DE || "Yo vivo el fútbol <pedidos@sport.badreason.cl>";
   const ship = record.shipping || {};
   const provider = record.provider === "mercadopago" ? "Mercado Pago" : "Flow";
   const lines = record.items.map(item => `<tr><td style="padding:6px 0;border-bottom:1px solid #e3e8f0">${item.quantity} × ${escapeHtml(item.name)} <span style="color:#5b6b86">· talla ${escapeHtml(item.size)}</span></td><td style="padding:6px 0;border-bottom:1px solid #e3e8f0;text-align:right">${clp(item.price * item.quantity)}</td></tr>`).join("");

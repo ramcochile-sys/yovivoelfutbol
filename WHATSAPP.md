@@ -11,7 +11,7 @@ El asistente responde solo los mensajes de WhatsApp de la tienda. Usa la API ofi
 - **Pasa a humano** cuando hay reclamos, cambios, problemas con pagos o envíos, piden una persona o no sabe la respuesta. En ese chat deja de responder por 12 horas y llega un correo a `PEDIDOS_CORREO_PARA`.
 - Si le preguntan en serio si es un bot, no miente: dice que es el asistente virtual y ofrece que lo atienda una persona.
 
-**Panel:** `https://pasionfutbol.lat/admin/whatsapp` (con la sesión de admin). Muestra las conversaciones, marca las que necesitan una persona y permite responder desde ahí y reactivar o pausar el asistente en cada chat.
+**Panel:** `https://sport.badreason.cl/admin/whatsapp` (con la sesión de admin). Muestra las conversaciones, marca las que necesitan una persona y permite responder desde ahí y reactivar o pausar el asistente en cada chat.
 
 ## Configuración (una vez)
 
@@ -42,7 +42,7 @@ Después de guardarlas, haz **Redeploy**.
 
 ### 3. Webhook en Meta
 1. En la app: **WhatsApp → Configuración → Webhook → Editar**.
-2. URL de devolución de llamada: `https://pasionfutbol.lat/whatsapp/webhook`
+2. URL de devolución de llamada: `https://sport.badreason.cl/whatsapp/webhook`
 3. Token de verificación: el mismo `WHATSAPP_VERIFY_TOKEN`.
 4. Suscríbete al campo **messages** (y a **smb_message_echoes** si usas coexistencia).
 

@@ -263,7 +263,7 @@ def build_pages():
 <div><b>25%</b><span>de descuento llevando 3 o más.</span></div>
 <div><b>Gratis</b><span>el envío en la Región Metropolitana. Despachamos a todo Chile.</span></div>
 </div>
-<div class="contact"><div><b>pasionfutbol.lat</b>Camisetas de selecciones y clubes</div><div style="text-align:right"><b>WhatsApp</b>+56 9 3497 4132</div></div>
+<div class="contact"><div><b>sport.badreason.cl</b>Camisetas de selecciones y clubes</div><div style="text-align:right"><b>WhatsApp</b>+56 9 3497 4132</div></div>
 {folio(12, "Yo vivo el fútbol")}</section>''')
     return pages
 
