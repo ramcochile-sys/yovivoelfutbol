@@ -59,13 +59,51 @@ h1{margin:6px 0 0;font-family:"Times New Roman",Georgia,serif;font-weight:400;fo
 .desc{margin:16px auto 0;max-width:300px;text-align:center;font-size:10px;line-height:1.6;color:var(--muted)}
 .bag-link{display:block;margin-top:10px;text-align:center;font-size:11px;color:var(--ink);text-decoration:underline;visibility:hidden}
 .bag-link.show{visibility:visible}
+/* ---------- Perchero (vista inicial) ---------- */
+.rack{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;transition:opacity .45s,filter .45s}
+.rack-head{padding:22px 22px 0;text-align:center}
+.rack-head .brand{font-family:Helvetica,Arial,sans-serif;font-weight:900;font-style:italic;font-size:22px}
+.rack-head .brand b{color:#1f8f3a}
+.rack-head p{margin:4px 0 0;font-size:10px;letter-spacing:.25em;color:var(--muted);text-transform:uppercase}
+.rail-wrap{position:relative;flex:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail-wrap::-webkit-scrollbar{display:none}
+.rail{--top:16svh;position:relative;display:flex;align-items:flex-start;height:100%;min-width:max-content;padding:0 40px}
+.rail::before{content:"";position:absolute;left:14px;right:14px;top:calc(var(--top) + 2px);height:5px;border-radius:3px;background:linear-gradient(#cfc9c0,#a7a097);box-shadow:0 2px 3px #0002}
+.rack-item{position:relative;width:170px;margin:0 -34px;padding:0;border:0;background:none;cursor:pointer;margin-top:var(--top);transform-origin:50% 0;transition:transform .35s,filter .35s,opacity .35s}
+.rack-item svg{display:block;width:62%;margin:0 auto -6px}
+.rack-item img{display:block;width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 10px 12px #0003)}
+.rack-item:hover,.rack-item:focus-visible{transform:rotate(-2deg) translateY(4px);z-index:2}
+.rack-item span{display:block;margin-top:8px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.rack-hint{margin:0 0 14px;text-align:center;font-size:11px;color:var(--muted)}
+.marquee{overflow:hidden;background:#3ee35f;color:#0d2a14;font-size:10px;font-weight:800;letter-spacing:.18em;white-space:nowrap;padding:7px 0 calc(7px + env(safe-area-inset-bottom))}
+.marquee div{display:inline-block;animation:marq 22s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+body.detail .rack{opacity:0;filter:blur(10px);pointer-events:none}
+body:not(.detail) main{visibility:hidden}
+.back-rack{position:absolute;z-index:5;top:16px;left:18px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:#fff8;color:var(--ink);font:inherit;font-size:11px;cursor:pointer}
+/* Etiqueta de precio colgando junto a la camiseta */
+.tag{position:absolute;z-index:4;top:20%;left:7%;width:44px;padding:16px 4px 8px;border-radius:4px;background:#1b1a18;color:#fff;text-align:center;font-size:8px;line-height:1.3;transform-origin:50% -18px;animation:tag 3.2s ease-in-out infinite}
+.tag::before{content:"";position:absolute;top:5px;left:50%;width:6px;height:6px;border-radius:50%;background:var(--bg);transform:translateX(-50%)}
+.tag::after{content:"";position:absolute;bottom:100%;left:50%;width:1px;height:18px;background:#8f887d}
+.tag b{display:block;font-size:9px}
+.tag2{left:19%;top:23%;background:#cdb89b;color:#3a2e1e;animation-delay:-1.2s}
+@keyframes tag{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 button:focus-visible,.stage:focus-visible{outline:2px solid #3d7bff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.face img.reveal{clip-path:none}}
 </style>
 </head>
 <body>
+<div class="rack" id="rack">
+  <header class="rack-head"><div class="brand">YO VIVO <b>EL FÚTBOL</b></div><p>Nueva colección · Selecciones</p></header>
+  <div class="rail-wrap"><div class="rail" id="rail"></div></div>
+  <p class="rack-hint">Toca una camiseta para verla</p>
+  <div class="marquee" aria-hidden="true"><div id="marq"></div></div>
+</div>
 <main>
-  <div class="stage framed" id="stage" tabindex="0" role="group" aria-label="Camiseta en percha. Desliza para girar">
+  <button class="back-rack" id="backRack" type="button">← Perchero</button>
+  <div class="tag" aria-hidden="true">PRECIO<b id="tagPrice">$19.990</b></div>
+  <div class="tag tag2" aria-hidden="true">TALLA<b id="tagSize">M</b></div>
+  <div class="stage" id="stage" tabindex="0" role="group" aria-label="Camiseta en percha. Desliza para girar">
     <div class="wire"></div>
     <div class="hang" id="hang">
       <svg class="hook" viewBox="0 0 120 40" fill="none" stroke="#8f887d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -98,7 +136,7 @@ button:focus-visible,.stage:focus-visible{outline:2px solid #3d7bff;outline-offs
 
 <script>
 // Nueva colección · Selecciones. id = producto de la tienda (mismas fotos y precio).
-// Si algún día hay fotos sin fondo, poner cut:"/archivo.png" y cutBack:"/archivo.png".
+// Fotos sin fondo: /pf-XXXX-frente-recorte.webp y -espalda-recorte.webp (recortadas con rembg).
 const shirts = [
   { id:"pf-247764", team:"Argentina", color:"#7ec3f0", tone:"Celeste", player:"Messi 10" },
   { id:"pf-247846", team:"Brasil",    color:"#f5d21c", tone:"Amarilla", player:"Neymar 10" },
@@ -169,8 +207,7 @@ stage.addEventListener("keydown", e => {
 function pick(i, first = false) {
   const s = shirts[i];
   current = i;
-  const front = s.cut || `/${s.id}-frente.webp`, back = s.cutBack || `/${s.id}-espalda.webp`;
-  stage.classList.toggle("framed", !s.cut);
+  const front = `/${s.id}-frente-recorte.webp`, back = `/${s.id}-espalda-recorte.webp`;
   for (const [face, src, label] of [[$("front"), front, "frente"], [$("back"), back, "espalda"]]) {
     const next = img(src, `Camiseta ${s.team}, ${label}`);
     if (first) { face.replaceChildren(next); continue; }
@@ -199,6 +236,7 @@ function setSize(v) {
   size = v;
   $("sizes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.textContent === v));
   $("measure").textContent = sizeData[v];
+  $("tagSize").textContent = v;
 }
 
 /* ---------- Agregar a la bolsa (misma bolsa que la tienda) ---------- */
@@ -235,6 +273,33 @@ allSizes.forEach(v => {
   b.addEventListener("click", () => setSize(v));
   $("sizes").append(b);
 });
+/* ---------- Perchero ---------- */
+const hookSvg = '<svg viewBox="0 0 120 40" fill="none" stroke="#8f887d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M60 2c-5 0-8 3-8 7 0 3 3 6 7 6v6"/><path d="M59 21 6 37h108z"/></svg>';
+shirts.forEach((s, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "rack-item"; b.setAttribute("aria-label", `Ver camiseta ${s.team}`);
+  b.innerHTML = hookSvg;
+  b.append(img(`/${s.id}-frente-recorte.webp`, ""), Object.assign(document.createElement("span"), { textContent: s.team }));
+  b.addEventListener("click", () => openDetail(i, b));
+  $("rail").append(b);
+});
+$("marq").textContent = "YO VIVO EL FÚTBOL · NUEVA COLECCIÓN · SELECCIONES · ENVÍO GRATIS EN LA RM · ".repeat(6);
+
+// La camiseta tocada "vuela" desde el perchero hasta el centro (técnica FLIP).
+function openDetail(i, from) {
+  if (i !== current) pick(i);
+  document.body.classList.add("detail");
+  const a = from.querySelector("img").getBoundingClientRect(), z = hang.getBoundingClientRect();
+  const dx = a.left + a.width / 2 - (z.left + z.width / 2), dy = a.top - z.top, k = a.width / z.width;
+  hang.classList.remove("sway");
+  hang.animate([
+    { transform: `translateX(-50%) translate(${dx}px,${dy}px) scale(${k})` },
+    { transform: "translateX(-50%)" }
+  ], { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)" });
+  scrollTo(0, 0);
+}
+$("backRack").addEventListener("click", () => document.body.classList.remove("detail"));
+addEventListener("keydown", e => { if (e.key === "Escape") document.body.classList.remove("detail"); });
 pick(0, true);
 render();
 </script>
