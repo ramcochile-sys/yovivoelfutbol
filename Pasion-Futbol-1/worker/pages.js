@@ -20,7 +20,7 @@ function testProduct(env) {
 const pageFonts = `@font-face{font-family:"DM Sans";src:url("/dm-sans-latin-wght-normal.woff2") format("woff2");font-weight:100 1000;font-display:swap}
 @font-face{font-family:"Barlow Condensed";src:url("/barlow-condensed-latin-800-normal.woff2") format("woff2");font-weight:800;font-display:swap}`;
 const pageTokens = `:root{--page:#090e18;--ink:#f5f8ff;--muted:#b9c6da;--line:#344765;--hero:#050910;--surface:#101a2b;--accent:#ffcb32;--accent-ink:#171100;--blue:#76c8ff;--ok:#82e9a7;--bad:#ff8f8f;color-scheme:dark}`;
-const brandMark = `<a class="pf-brand" href="/"><span class="pf-ball"><img src="/pasion-futbol.jpg" alt="" width="828" height="1792"></span><span>Pasión <strong>Fútbol</strong></span></a>`;
+const brandMark = `<a class="pf-brand" href="/"><span class="pf-ball"><img src="/pasion-futbol.jpg" alt="" width="828" height="1792"></span><span>Yo vivo <strong>el fútbol</strong></span></a>`;
 
 const statusIcons = {
   ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -71,7 +71,7 @@ function paymentPage(title, message, status = 200, giftId = "", label = "FLOW", 
   const kind = paymentKind(title, status, giftId);
   const provider = /MERCADO/i.test(label) ? "Mercado Pago" : "Flow";
   const actions = {
-    ok:`<a class="pf-button pf-ghost" href="/">Volver a Pasión Fútbol</a>`,
+    ok:`<a class="pf-button pf-ghost" href="/">Volver a Yo vivo el fútbol</a>`,
     pending:`<button class="pf-button" type="button" onclick="location.reload()">Actualizar el estado</button><a class="pf-button pf-ghost" href="/">Volver a la tienda</a>`,
     fail:`<a class="pf-button" href="/#carrito">Volver a intentarlo</a><a class="pf-button pf-ghost" href="https://wa.me/56948427395">Escríbenos por WhatsApp</a>`,
     error:`<button class="pf-button" type="button" onclick="location.reload()">Volver a consultar</button><a class="pf-button pf-ghost" href="https://wa.me/56948427395">Escríbenos por WhatsApp</a>`
@@ -85,7 +85,7 @@ function paymentPage(title, message, status = 200, giftId = "", label = "FLOW", 
   const steps = ["Carrito", "Datos de envío", "Pago", "Confirmación"].map((step, i) =>
     `<li${i === 3 ? ' aria-current="step"' : ""}${i < 3 || kind === "ok" ? ' class="done"' : ""}>${step}</li>`).join("");
   return html(`<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>${escapeHtml(title)} · Pasión Fútbol</title>${metaPixelSnippet()}${purchaseEvent(record)}
+<title>${escapeHtml(title)} · Yo vivo el fútbol</title>${metaPixelSnippet()}${purchaseEvent(record)}
 <style>${pageFonts}${pageTokens}${revistaCoverCss}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(90% 55% at 50% -10%,#14305f 0%,var(--page) 60%) fixed,var(--page);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif}
 a{color:inherit}header{border-bottom:1px solid var(--line);background:#050910cc;backdrop-filter:blur(8px)}
@@ -138,7 +138,7 @@ ${kind === "ok" ? `
     <span class="pf-icon">${statusIcons.ok}</span>
     <p class="pf-provider">Pago aprobado · ${provider}</p>
     <h1 id="pf-confirmation">¡Felicidades, tu pedido está confirmado!</h1>
-    <p class="pf-lede">Gracias por confiar en Pasión Fútbol. Te contactaremos para coordinar el envío de tu pedido.</p>
+    <p class="pf-lede">Gracias por confiar en Yo vivo el fútbol. Te contactaremos para coordinar el envío de tu pedido.</p>
     <a class="pf-button" href="#pf-order-title">Ver resumen del pedido</a>
   </section>
   <div class="pf-grid">${orderSummary(record)}${magazineCard(giftId)}</div>
@@ -163,7 +163,7 @@ async function magazinePage(request, env, pathname) {
   const stored = await env.BUCKET.get("webpay-orders/" + giftId);
   if (!stored || !["paid_test","paid"].includes((await stored.json()).status)) return json({error:"Revista no disponible."},404);
   return html(`<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Revista oficial · Pasión Fútbol</title>
+<title>Revista oficial · Yo vivo el fútbol</title>
 <style>${pageFonts}${pageTokens}
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;display:flex;flex-direction:column;background:radial-gradient(80% 60% at 50% 40%,#18305a 0%,#070d1a 70%);color:var(--ink);font:15px/1.4 "DM Sans",system-ui,sans-serif;overflow:hidden}
 .pf-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:inherit;font:italic 800 24px/1 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase}.pf-brand strong{color:var(--accent)}
@@ -310,7 +310,7 @@ async function magazinePage(request, env, pathname) {
 async function notifyPaidOrder(env, record) {
   if (!env.RESEND_API_KEY || record.notifiedAt) return;
   const to = String(env.PEDIDOS_CORREO_PARA || "ramcochile@gmail.com,antutito93@gmail.com").split(",").map(value => value.trim()).filter(Boolean);
-  const from = env.PEDIDOS_CORREO_DE || "Pasión Fútbol <pedidos@pasionfutbol.lat>";
+  const from = env.PEDIDOS_CORREO_DE || "Yo vivo el fútbol <pedidos@pasionfutbol.lat>";
   const ship = record.shipping || {};
   const provider = record.provider === "mercadopago" ? "Mercado Pago" : "Flow";
   const lines = record.items.map(item => `<tr><td style="padding:6px 0;border-bottom:1px solid #e3e8f0">${item.quantity} × ${escapeHtml(item.name)} <span style="color:#5b6b86">· talla ${escapeHtml(item.size)}</span></td><td style="padding:6px 0;border-bottom:1px solid #e3e8f0;text-align:right">${clp(item.price * item.quantity)}</td></tr>`).join("");

@@ -1,4 +1,4 @@
-# Pasión Fútbol
+# Yo vivo el fútbol
 
 Tienda de demostración basada en la estructura de [BadReason](https://github.com/RamonMansilla/BadReason.cl).
 Incluye catálogo, búsqueda, categorías, fichas, selección de talla en la grilla, bolsa local y resumen de pedido de prueba.
