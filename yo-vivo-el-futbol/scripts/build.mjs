@@ -17,26 +17,26 @@ for (const name of await readdir("storefront")) {
 }
 
 const read = path => readFile(path, "utf8");
-const pricing = await read("Pasion-Futbol-1/shared/order-pricing.js");
+const pricing = await read("yo-vivo-el-futbol/shared/order-pricing.js");
 const shipping =
   "const chileCommunes = " +
-  JSON.stringify(JSON.parse(await read("Pasion-Futbol-1/shared/chile-communes.json"))) +
+  JSON.stringify(JSON.parse(await read("yo-vivo-el-futbol/shared/chile-communes.json"))) +
   ";\n" +
-  (await read("Pasion-Futbol-1/shared/shipping.js")) +
+  (await read("yo-vivo-el-futbol/shared/shipping.js")) +
   "\n" +
-  (await read("Pasion-Futbol-1/shared/checkout-validation.js"));
+  (await read("yo-vivo-el-futbol/shared/checkout-validation.js"));
 
 const constants = {
-  ebook: await readFile("Pasion-Futbol-1/worker/Revista_Pasion_Futbol.pdf", "base64"),
-  revista: await read("Pasion-Futbol-1/worker/revista.html"),
+  ebook: await readFile("yo-vivo-el-futbol/worker/Revista_Yo_Vivo_El_Futbol.pdf", "base64"),
+  revista: await read("yo-vivo-el-futbol/worker/revista.html"),
   assets: files,
   initialProducts: JSON.parse(await read("storefront/products.json")),
   storefront: (await read("storefront/index.html")).replace(
     "/* ORDER_PRICING */",
     () => pricing + "\n" + shipping
   ),
-  admin: await read("Pasion-Futbol-1/worker/admin.html"),
-  login: await read("Pasion-Futbol-1/worker/login.html")
+  admin: await read("yo-vivo-el-futbol/worker/admin.html"),
+  login: await read("yo-vivo-el-futbol/worker/login.html")
 };
 
 await mkdir("dist/server", { recursive: true });
@@ -46,5 +46,5 @@ const declarations = Object.entries(constants)
 
 await writeFile(
   "dist/server/index.js",
-  declarations + "\n" + pricing + "\n" + shipping + "\n" + (await read("Pasion-Futbol-1/worker/pages.js")) + "\n" + (await read("Pasion-Futbol-1/worker/index.js"))
+  declarations + "\n" + pricing + "\n" + shipping + "\n" + (await read("yo-vivo-el-futbol/worker/pages.js")) + "\n" + (await read("yo-vivo-el-futbol/worker/index.js"))
 );

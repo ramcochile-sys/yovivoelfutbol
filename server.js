@@ -266,7 +266,7 @@ const server = createServer(async (req, res) => {
     if (proto !== "https" && headers.has("cookie")) {
       headers.set(
         "cookie",
-        headers.get("cookie").replace(/(^|;\s*)pasion-admin=/g, "$1__Host-pasion-admin=")
+        headers.get("cookie").replace(/(^|;\s*)yovivo-admin=/g, "$1__Host-yovivo-admin=")
       );
     }
 
@@ -296,7 +296,7 @@ const server = createServer(async (req, res) => {
           ? setCookies
           : setCookies.map(cookie =>
               cookie
-                .replace(/^__Host-pasion-admin=/, "pasion-admin=")
+                .replace(/^__Host-yovivo-admin=/, "yovivo-admin=")
                 .replace(/;\s*Secure\b/gi, "")
                 .replace(/;\s*SameSite=None\b/gi, "; SameSite=Lax")
                 .replace(/;\s*Partitioned\b/gi, "")
@@ -320,7 +320,7 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Pasión Fútbol listening on http://localhost:${PORT} (0.0.0.0:${PORT})`);
+  console.log(`Yo vivo el fútbol listening on http://localhost:${PORT} (0.0.0.0:${PORT})`);
 });
 
 for (const signal of ["SIGTERM", "SIGINT"]) {

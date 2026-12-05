@@ -11,7 +11,7 @@ El asistente responde solo los mensajes de WhatsApp de la tienda. Usa la API ofi
 - **Pasa a humano** cuando hay reclamos, cambios, problemas con pagos o envíos, piden una persona o no sabe la respuesta. En ese chat deja de responder por 12 horas y llega un correo a `PEDIDOS_CORREO_PARA`.
 - Si le preguntan en serio si es un bot, no miente: dice que es el asistente virtual y ofrece que lo atienda una persona.
 
-**Panel:** `https://pasionfutbol.lat/admin/whatsapp` (con la sesión de admin). Muestra las conversaciones, marca las que necesitan una persona y permite responder desde ahí y reactivar o pausar el asistente en cada chat.
+**Panel:** `https://sport.badreason.cl/admin/whatsapp` (con la sesión de admin). Muestra las conversaciones, marca las que necesitan una persona y permite responder desde ahí y reactivar o pausar el asistente en cada chat.
 
 ## Configuración (una vez)
 
@@ -32,7 +32,7 @@ En **Settings → Environment Variables** del proyecto:
 | `WHATSAPP_TOKEN` | El token permanente del paso 1.4 |
 | `WHATSAPP_PHONE_NUMBER_ID` | WhatsApp → Configuración de la API → "Identificador del número de teléfono" |
 | `WHATSAPP_APP_SECRET` | Configuración de la app → Básica → Clave secreta de la app |
-| `WHATSAPP_VERIFY_TOKEN` | Un texto largo que inventes, por ejemplo `pasion-futbol-8f3k2` |
+| `WHATSAPP_VERIFY_TOKEN` | Un texto largo que inventes, por ejemplo `yovivo-8f3k2` |
 | `WHATSAPP_BOT_ACTIVO` | Opcional. `0` apaga las respuestas automáticas: los mensajes se guardan igual en el panel |
 | `WHATSAPP_PAUSA_HORAS` | Opcional. Horas que el asistente queda en pausa al pasar un chat a una persona (12 por defecto) |
 
@@ -42,7 +42,7 @@ Después de guardarlas, haz **Redeploy**.
 
 ### 3. Webhook en Meta
 1. En la app: **WhatsApp → Configuración → Webhook → Editar**.
-2. URL de devolución de llamada: `https://pasionfutbol.lat/whatsapp/webhook`
+2. URL de devolución de llamada: `https://sport.badreason.cl/whatsapp/webhook`
 3. Token de verificación: el mismo `WHATSAPP_VERIFY_TOKEN`.
 4. Suscríbete al campo **messages** (y a **smb_message_echoes** si usas coexistencia).
 

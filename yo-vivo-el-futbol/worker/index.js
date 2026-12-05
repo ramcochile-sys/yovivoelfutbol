@@ -1,5 +1,5 @@
 const noStore = {"Cache-Control":"no-store", "X-Content-Type-Options":"nosniff"};
-const sessionCookie = "__Host-pasion-admin";
+const sessionCookie = "__Host-yovivo-admin";
 const sessionDuration = 8 * 60 * 60;
 const attemptWindow = 15 * 60;
 const encoder = new TextEncoder();
@@ -37,7 +37,7 @@ async function hash(value) {
 }
 
 function sessionToken(request) {
-  const value = request.headers.get("Cookie")?.match(/(?:^|;\s*)__Host-pasion-admin=([a-f0-9]{64})(?:;|$)/)?.[1];
+  const value = request.headers.get("Cookie")?.match(/(?:^|;\s*)__Host-yovivo-admin=([a-f0-9]{64})(?:;|$)/)?.[1];
   return value || null;
 }
 
@@ -75,7 +75,7 @@ function setupPage(errorMessage = "", status = 200, showForm = true) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Configurar administración · Pasión Fútbol</title>
+<title>Configurar administración · Yo vivo el fútbol</title>
 <style>
 :root{color-scheme:dark;font:16px system-ui,sans-serif;background:#090e18;color:#f5f8ff}
 *{box-sizing:border-box}
@@ -424,7 +424,7 @@ async function createFlow(request, env, url) {
   let result;
   try {
     result = await flowRequest(env,"/payment/create",{
-      commerceOrder:buy_order, subject:"Pedido Pasión Fútbol " + buy_order, currency:"CLP", amount:String(amount),
+      commerceOrder:buy_order, subject:"Pedido Yo vivo el fútbol " + buy_order, currency:"CLP", amount:String(amount),
       email:cleanShipping.email, urlConfirmation:url.origin + "/flow/confirm", urlReturn:url.origin + "/flow/return"
     },"POST");
   } catch (error) {
@@ -528,10 +528,10 @@ async function createMercadoPago(request, env, url) {
   try {
     result = await mpRequest(env, "/checkout/preferences", {
       // Un solo ítem con el total ya calculado (productos, descuentos y envío) para que el monto calce exacto.
-      items:[{id:buy_order, title:"Pedido Pasión Fútbol " + buy_order, quantity:1, currency_id:"CLP", unit_price:amount}],
+      items:[{id:buy_order, title:"Pedido Yo vivo el fútbol " + buy_order, quantity:1, currency_id:"CLP", unit_price:amount}],
       payer:{email:cleanShipping.email, name:firstName, surname:rest.join(" ")},
       external_reference:buy_order,
-      statement_descriptor:"PASION FUTBOL",
+      statement_descriptor:"YO VIVO EL FUTBOL",
       back_urls:{success:url.origin + "/mercadopago/return", pending:url.origin + "/mercadopago/return", failure:url.origin + "/mercadopago/return"},
       auto_return:"approved",
       notification_url:url.origin + "/mercadopago/webhook?source_news=webhooks",
@@ -625,7 +625,7 @@ async function downloadGift(request, env, pathname) {
   if (!stored || !["paid_test","paid"].includes((await stored.json()).status)) return json({error:"Regalo no disponible."},404);
   return new Response(Uint8Array.from(atob(ebook), byte => byte.charCodeAt(0)), {headers:{
     "Content-Type":"application/pdf",
-    "Content-Disposition":'attachment; filename="Revista_Oficial_Pasion_Futbol.pdf"',
+    "Content-Disposition":'attachment; filename="Revista_Oficial_Yo_Vivo_El_Futbol.pdf"',
     "Cache-Control":"private, no-store",
     "Referrer-Policy":"no-referrer"
   }});
@@ -651,7 +651,7 @@ async function orderDispatchPage(env, url) {
       <p>${data.carrier ? `${escape(data.carrier)} a domicilio · Talla ${escape(data.size)} · Envío: $${escape(data.price?.toLocaleString("es-CL"))}` : "Pedido anterior sin tarifa de envío registrada"}</p></article>`;
   }).join("");
   const next = page.truncated ? `<p><a href="?cursor=${encodeURIComponent(page.cursor)}">Siguiente página</a></p>` : "";
-  return html(`<!doctype html><html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pedidos · Pasión Fútbol</title><style>body{background:#100b1f;color:#f5f2fa;font:16px/1.5 system-ui;margin:auto;padding:24px;max-width:900px}a{color:#9af7ff}article{border:1px solid #4c4165;border-radius:12px;padding:12px 18px;margin:14px 0;overflow-wrap:anywhere}h2{font-size:1.2rem}</style><main><a href="/admin">Volver a productos</a><h1>Pedidos y envíos</h1><p>Pagos aprobados con Flow y Mercado Pago. Los pedidos anteriores marcados como prueba vienen del Webpay de pruebas.</p>${cards || "<p>No hay pagos aprobados en esta página.</p>"}${next}</main></html>`);
+  return html(`<!doctype html><html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pedidos · Yo vivo el fútbol</title><style>body{background:#100b1f;color:#f5f2fa;font:16px/1.5 system-ui;margin:auto;padding:24px;max-width:900px}a{color:#9af7ff}article{border:1px solid #4c4165;border-radius:12px;padding:12px 18px;margin:14px 0;overflow-wrap:anywhere}h2{font-size:1.2rem}</style><main><a href="/admin">Volver a productos</a><h1>Pedidos y envíos</h1><p>Pagos aprobados con Flow y Mercado Pago. Los pedidos anteriores marcados como prueba vienen del Webpay de pruebas.</p>${cards || "<p>No hay pagos aprobados en esta página.</p>"}${next}</main></html>`);
 }
 
 const geoapifyBase = "https://api.geoapify.com/v1/geocode";
