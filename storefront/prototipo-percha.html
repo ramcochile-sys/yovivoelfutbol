@@ -136,7 +136,7 @@ button:focus-visible,.stage:focus-visible{outline:2px solid #3d7bff;outline-offs
 
 <script>
 // Nueva colección · Selecciones. id = producto de la tienda (mismas fotos y precio).
-// Fotos sin fondo: /pf-XXXX-frente-recorte.webp y -espalda-recorte.webp (recortadas con rembg).
+// Fotos sin fondo: /pf-XXXX-frente-recorte.png y -espalda-recorte.png (recortadas con rembg).
 const shirts = [
   { id:"pf-247764", team:"Argentina", color:"#7ec3f0", tone:"Celeste", player:"Messi 10" },
   { id:"pf-247846", team:"Brasil",    color:"#f5d21c", tone:"Amarilla", player:"Neymar 10" },
@@ -207,7 +207,7 @@ stage.addEventListener("keydown", e => {
 function pick(i, first = false) {
   const s = shirts[i];
   current = i;
-  const front = `/${s.id}-frente-recorte.webp`, back = `/${s.id}-espalda-recorte.webp`;
+  const front = `/${s.id}-frente-recorte.png`, back = `/${s.id}-espalda-recorte.png`;
   for (const [face, src, label] of [[$("front"), front, "frente"], [$("back"), back, "espalda"]]) {
     const next = img(src, `Camiseta ${s.team}, ${label}`);
     if (first) { face.replaceChildren(next); continue; }
@@ -279,7 +279,7 @@ shirts.forEach((s, i) => {
   const b = document.createElement("button");
   b.type = "button"; b.className = "rack-item"; b.setAttribute("aria-label", `Ver camiseta ${s.team}`);
   b.innerHTML = hookSvg;
-  b.append(img(`/${s.id}-frente-recorte.webp`, ""), Object.assign(document.createElement("span"), { textContent: s.team }));
+  b.append(img(`/${s.id}-frente-recorte.png`, ""), Object.assign(document.createElement("span"), { textContent: s.team }));
   b.addEventListener("click", () => openDetail(i, b));
   $("rail").append(b);
 });
