@@ -2,129 +2,240 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yo Vivo el Fútbol · Prototipo en percha</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yo Vivo el Fútbol · Nueva colección Selecciones</title>
 <style>
-:root{--page:#090e18;--ink:#f5f8ff;--muted:#b9c6da;--line:#344765;--surface:#101a2b;--accent:#ffcb32;--accent-ink:#171100;--blue:#76c8ff}
+:root{--bg:#efebe4;--ink:#1b1a18;--muted:#8d877d;--line:#d9d3c9;--pill:#1b1a18}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#16233a,var(--page) 70%);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif}
-main{width:min(92vw,520px);padding:28px 0 36px;text-align:center}
-h1{margin:0;font-family:Helvetica,Arial,sans-serif;font-style:italic;font-weight:900;font-size:clamp(28px,7vw,42px);line-height:1}
-h1 strong{color:var(--accent)}
-.kicker{margin:8px 0 0;color:var(--muted);font-size:14px;letter-spacing:.12em;text-transform:uppercase}
-.stage{position:relative;margin:18px auto 0;width:min(86vw,420px);aspect-ratio:1;perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",-apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{position:relative;width:min(100%,460px);min-height:100svh;margin:auto;padding:0 22px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
+
+/* Percha: hilo desde el techo, gancho y camiseta colgando */
+.stage{position:relative;height:min(56svh,470px);margin:0 -22px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;perspective:1200px}
 .stage.dragging{cursor:grabbing}
-.hanger{position:absolute;z-index:2;top:0;left:50%;width:34%;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 4px 6px #0008)}
-.swing{position:absolute;inset:6% 0 0}
-.shirt{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-.face{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;pointer-events:none;-webkit-user-drag:none}
+.wire{position:absolute;top:0;left:50%;width:1px;height:12%;background:#b9b2a7;transform:translateX(-50%)}
+.hang{position:absolute;top:11%;left:50%;width:70%;height:84%;transform:translateX(-50%);transform-origin:50% 0}
+.hang.sway{animation:sway 1.4s cubic-bezier(.3,.7,.3,1)}
+@keyframes sway{0%{transform:translateX(-50%) rotate(0)}20%{transform:translateX(-50%) rotate(3deg)}45%{transform:translateX(-50%) rotate(-2deg)}70%{transform:translateX(-50%) rotate(.8deg)}100%{transform:translateX(-50%) rotate(0)}}
+.hook{position:absolute;z-index:3;top:-2px;left:50%;width:30%;transform:translateX(-50%);pointer-events:none}
+.shirt{position:absolute;inset:7% 0 0;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .face.back{transform:rotateY(180deg)}
-.shadow{position:absolute;left:50%;bottom:-2%;width:54%;height:16px;transform:translateX(-50%);background:radial-gradient(#0009,transparent 70%);filter:blur(4px)}
-.side{margin:14px 0 4px;font-family:Helvetica,Arial,sans-serif;font-weight:900;font-size:22px;letter-spacing:.2em;color:var(--accent)}
-.hint{margin:0;color:var(--muted);font-size:14px}
-.hint::before,.hint::after{content:"↔";margin:0 8px;color:var(--blue)}
-.picker{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 0}
-.picker button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:3px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
-.picker button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.picker button:focus-visible,.flip:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.flip{margin-top:16px;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:3px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
-.name{margin:16px 0 0;font-size:15px}
-@media (prefers-reduced-motion:reduce){.shirt{transition:none!important}}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 18px 22px #0000002e)}
+/* Mientras no haya recortes sin fondo, la foto va en una tarjeta redondeada */
+.framed .face img{object-fit:cover;border-radius:22px}
+.face img.reveal{clip-path:inset(100% 0 0 0);animation:reveal .75s cubic-bezier(.65,0,.25,1) forwards}
+@keyframes reveal{to{clip-path:inset(0 0 0 0)}}
+
+/* Colores (cada punto es una selección) */
+.swatches{position:absolute;z-index:4;right:22px;top:50%;display:flex;flex-direction:column;align-items:center;gap:14px;transform:translateY(-62%)}
+.swatches button{width:16px;height:16px;padding:0;border:0;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #0000001a;cursor:pointer;transition:transform .25s}
+.swatches button[aria-pressed="true"]{transform:scale(1.15);box-shadow:0 0 0 2.5px var(--bg),0 0 0 4px var(--c)}
+.swatch-name{writing-mode:vertical-rl;margin-top:6px;font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+.info{text-align:center;margin-top:6px}
+.count{font-size:10px;letter-spacing:.25em;color:var(--muted)}
+h1{margin:6px 0 0;font-family:"Times New Roman",Georgia,serif;font-weight:400;font-size:clamp(28px,8.4vw,36px);letter-spacing:-.01em;line-height:1.05}
+.price{margin:6px 0 0;font-size:13px;color:#4a4640}
+.dash{width:14px;height:2px;margin:12px auto 10px;background:var(--ink)}
+.turn{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:var(--muted)}
+.turn b{font-weight:600;color:var(--ink)}
+.turn svg{width:11px;height:11px}
+
+.size-head{display:flex;justify-content:space-between;align-items:baseline;margin-top:24px;font-size:10px;color:var(--muted)}
+.size-head span:first-child{letter-spacing:.22em;color:var(--ink);font-weight:600}
+.sizes{display:flex;justify-content:space-around;margin-top:12px}
+.sizes button{min-width:58px;height:34px;padding:0 14px;border:0;border-radius:99px;background:transparent;color:#6f6a62;font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:background .25s,color .25s}
+.sizes button[aria-pressed="true"]{background:var(--pill);color:#fff}
+.sizes button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+
+.add{position:relative;overflow:hidden;width:100%;height:52px;margin-top:18px;border:0;border-radius:99px;background:var(--pill);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.add::before{content:"";position:absolute;inset:0;background:#ffffff26;transform:scaleX(0);transform-origin:left}
+.add.adding{background:#55514b}
+.add.adding::before{animation:fill 1.1s linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.add span,.add svg{position:relative}
+.add svg{width:14px;height:14px}
+.desc{margin:16px auto 0;max-width:300px;text-align:center;font-size:10px;line-height:1.6;color:var(--muted)}
+.bag-link{display:block;margin-top:10px;text-align:center;font-size:11px;color:var(--ink);text-decoration:underline;visibility:hidden}
+.bag-link.show{visibility:visible}
+button:focus-visible,.stage:focus-visible{outline:2px solid #3d7bff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.face img.reveal{clip-path:none}}
 </style>
 </head>
 <body>
 <main>
-  <h1>Yo Vivo <strong>el Fútbol</strong></h1>
-  <p class="kicker">Nueva colección · Selecciones</p>
-
-  <div class="stage" id="stage" role="group" aria-label="Camiseta en percha: desliza para girar" tabindex="0">
-    <svg class="hanger" viewBox="0 0 200 90" fill="none" stroke="#d9dee8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M100 8c-9 0-15 6-15 13 0 6 5 10 11 11l4 6"/>
-      <path d="M100 38 12 78h176z"/>
-    </svg>
-    <div class="swing"><div class="shirt" id="shirt">
-      <img class="face front" id="front" alt="" draggable="false">
-      <img class="face back" id="back" alt="" draggable="false">
-    </div></div>
-    <div class="shadow"></div>
+  <div class="stage framed" id="stage" tabindex="0" role="group" aria-label="Camiseta en percha. Desliza para girar">
+    <div class="wire"></div>
+    <div class="hang" id="hang">
+      <svg class="hook" viewBox="0 0 120 40" fill="none" stroke="#8f887d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M60 2c-5 0-8 3-8 7 0 3 3 6 7 6v6"/><path d="M59 21 6 37h108z"/>
+      </svg>
+      <div class="shirt" id="shirt">
+        <div class="face front" id="front"></div>
+        <div class="face back" id="back"></div>
+      </div>
+    </div>
   </div>
 
-  <p class="side" id="side" aria-live="polite">FRENTE</p>
-  <p class="hint">Desliza para girar</p>
-  <button class="flip" id="flip" type="button">Dar vuelta</button>
-  <div class="picker" id="picker" role="group" aria-label="Elegir selección"></div>
-  <p class="name" id="name"></p>
+  <div class="swatches" id="swatches" role="group" aria-label="Elegir selección"></div>
+
+  <section class="info" aria-live="polite">
+    <div class="count" id="count">01 / 10</div>
+    <h1 id="title">Argentina</h1>
+    <p class="price" id="price">$19.990</p>
+    <div class="dash"></div>
+    <span class="turn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><b id="side">Frente</b> · desliza para girar</span>
+  </section>
+
+  <div class="size-head"><span>TALLA</span><span id="measure"></span></div>
+  <div class="sizes" id="sizes" role="group" aria-label="Talla"></div>
+
+  <button class="add" id="add" type="button"></button>
+  <a class="bag-link" id="bagLink" href="/">Ver mi bolsa en la tienda →</a>
+  <p class="desc" id="desc"></p>
 </main>
 
 <script>
+// Nueva colección · Selecciones. id = producto de la tienda (mismas fotos y precio).
+// Si algún día hay fotos sin fondo, poner cut:"/archivo.png" y cutBack:"/archivo.png".
 const shirts = [
-  { id: "pf-247764", team: "Argentina", name: "Camiseta Argentina celeste y blanca · Messi 10" },
-  { id: "pf-247846", team: "Brasil", name: "Camiseta Brasil amarilla · Neymar 10" },
-  { id: "pf-247780", team: "Chile", name: "Camiseta Chile roja" },
-  { id: "pf-247762", team: "Alemania", name: "Camiseta Alemania azul marino y menta · Musiala 10" },
-  { id: "pf-247766", team: "Bélgica", name: "Camiseta Bélgica roja · Doku 11" },
-  { id: "pf-247802", team: "Argelia", name: "Camiseta Argelia verde · Mahrez 7" }
+  { id:"pf-247764", team:"Argentina", color:"#7ec3f0", tone:"Celeste", player:"Messi 10" },
+  { id:"pf-247846", team:"Brasil",    color:"#f5d21c", tone:"Amarilla", player:"Neymar 10" },
+  { id:"pf-247780", team:"Chile",     color:"#d7262e", tone:"Roja", player:"" },
+  { id:"pf-247762", team:"Alemania",  color:"#1d2a4d", tone:"Marino", player:"Musiala 10" },
+  { id:"pf-247786", team:"Colombia",  color:"#f2c230", tone:"Amarilla", player:"James 10" },
+  { id:"pf-247792", team:"España",    color:"#efe6d2", tone:"Marfil", player:"Yamal 19" },
+  { id:"pf-247836", team:"Francia",   color:"#2fb5ad", tone:"Turquesa", player:"Mbappé 10" },
+  { id:"pf-247756", team:"Portugal",  color:"#b5121b", tone:"Roja", player:"Ronaldo 7" },
+  { id:"pf-247784", team:"Japón",     color:"#f7f7f5", tone:"Blanca", player:"Kubo 20" },
+  { id:"pf-247766", team:"Bélgica",   color:"#c3122f", tone:"Roja", player:"Doku 11" }
 ];
+const allSizes = ["S","M","L","XL"];
+const sizeData = { S:"Pecho 50 cm · Largo 69 cm", M:"Pecho 53 cm · Largo 71 cm", L:"Pecho 56 cm · Largo 73 cm", XL:"Pecho 59 cm · Largo 75 cm" };
+const shirtInfo = {
+  "pf-247764":["S","M","L","XL"],"pf-247846":["L","XL"],"pf-247780":["M"],"pf-247762":["S","M","L","XL"],
+  "pf-247786":["S","M","L","XL"],"pf-247792":["S","M","L","XL"],"pf-247836":["S","M","L","XL"],
+  "pf-247756":["S","M","L","XL"],"pf-247784":["S","M","L","XL"],"pf-247766":["S","M","L","XL"]
+};
+const bagKey = "pasionfutbol.lat:bag:v1";
+const price = 19990;
 
 const $ = id => document.getElementById(id);
-const stage = $("stage"), shirt = $("shirt"), side = $("side");
-let angle = 0, startX = 0, startAngle = 0, dragging = false, snapTimer;
+const stage = $("stage"), shirt = $("shirt"), hang = $("hang");
+let current = 0, size = null, angle = 0, startX = 0, startAngle = 0, dragging = false, moved = false;
+const img = (src, alt) => Object.assign(document.createElement("img"), { src, alt, draggable:false });
+const pad = n => String(n).padStart(2, "0");
+const money = n => "$" + n.toLocaleString("es-CL");
 
+/* ---------- Giro frente / espalda ---------- */
 function render() {
   shirt.style.transform = `rotateY(${angle}deg)`;
   const a = ((angle % 360) + 360) % 360;
-  side.textContent = a > 90 && a < 270 ? "ESPALDA" : "FRENTE";
+  $("side").textContent = a > 90 && a < 270 ? "Espalda" : "Frente";
 }
-
-// Al soltar, la camiseta se acomoda en la cara más cercana (frente o espalda).
 function snap() {
-  shirt.style.transition = "transform .45s cubic-bezier(.2,.8,.2,1)";
+  shirt.style.transition = "transform .6s cubic-bezier(.2,.9,.25,1.15)";
   angle = Math.round(angle / 180) * 180;
   render();
-  clearTimeout(snapTimer);
-  snapTimer = setTimeout(() => (shirt.style.transition = ""), 480);
+  setTimeout(() => (shirt.style.transition = ""), 620);
 }
-
 stage.addEventListener("pointerdown", e => {
-  dragging = true;
-  startX = e.clientX;
-  startAngle = angle;
-  shirt.style.transition = "";
-  stage.classList.add("dragging", "touched");
+  dragging = true; moved = false; startX = e.clientX; startAngle = angle;
+  shirt.style.transition = ""; stage.classList.add("dragging");
   stage.setPointerCapture(e.pointerId);
 });
 stage.addEventListener("pointermove", e => {
   if (!dragging) return;
-  angle = startAngle + (e.clientX - startX) * 0.6;
+  const dx = e.clientX - startX;
+  if (Math.abs(dx) > 4) moved = true;
+  angle = startAngle + dx * 0.55;
   render();
 });
-const end = () => { if (!dragging) return; dragging = false; stage.classList.remove("dragging"); snap(); };
+const end = () => {
+  if (!dragging) return;
+  dragging = false; stage.classList.remove("dragging");
+  if (!moved) angle += 180;          // un toque también la da vuelta
+  snap();
+};
 stage.addEventListener("pointerup", end);
 stage.addEventListener("pointercancel", end);
 stage.addEventListener("keydown", e => {
-  if (e.key === "ArrowLeft") { angle -= 180; snap(); }
-  if (e.key === "ArrowRight") { angle += 180; snap(); }
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") { angle += e.key === "ArrowRight" ? 180 : -180; snap(); }
+  if (e.key === "ArrowUp" || e.key === "ArrowDown") pick((current + (e.key === "ArrowDown" ? 1 : shirts.length - 1)) % shirts.length);
 });
-$("flip").addEventListener("click", () => { angle += 180; snap(); });
 
-function pick(i) {
+/* ---------- Cambio de selección: el color sube desde abajo ---------- */
+function pick(i, first = false) {
   const s = shirts[i];
-  $("front").src = `${s.id}-frente.webp`;
-  $("back").src = `${s.id}-espalda.webp`;
-  $("front").alt = `${s.name}, frente`;
-  $("back").alt = `${s.name}, espalda`;
-  $("name").textContent = s.name;
-  document.querySelectorAll("#picker button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+  current = i;
+  const front = s.cut || `/${s.id}-frente.webp`, back = s.cutBack || `/${s.id}-espalda.webp`;
+  stage.classList.toggle("framed", !s.cut);
+  for (const [face, src, label] of [[$("front"), front, "frente"], [$("back"), back, "espalda"]]) {
+    const next = img(src, `Camiseta ${s.team}, ${label}`);
+    if (first) { face.replaceChildren(next); continue; }
+    next.className = "reveal";
+    face.append(next);
+    next.addEventListener("animationend", () => { next.className = ""; face.replaceChildren(next); }, { once:true });
+  }
+  angle = Math.round(angle / 360) * 360; snap();   // vuelve al frente
+  if (!first) { hang.classList.remove("sway"); void hang.offsetWidth; hang.classList.add("sway"); }
+
+  $("count").textContent = `${pad(i + 1)} / ${pad(shirts.length)}`;
+  $("title").textContent = s.team;
+  $("price").textContent = money(price) + (s.player ? ` · ${s.player}` : "");
+  $("desc").textContent = `Camiseta ${s.tone.toLowerCase()} de ${s.team}${s.player ? `, dorsal ${s.player.toUpperCase()}` : ""}. Tela liviana y respirable, insignia termosellada. Nueva colección Selecciones.`;
+  document.querySelectorAll("#swatches button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+  $("swatchName").textContent = s.tone;
+
+  const available = shirtInfo[s.id];
+  if (!available.includes(size)) size = available.includes("M") ? "M" : available[0];
+  $("sizes").querySelectorAll("button").forEach(b => (b.disabled = !available.includes(b.textContent)));
+  setSize(size);
+  resetAdd();
 }
 
+function setSize(v) {
+  size = v;
+  $("sizes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.textContent === v));
+  $("measure").textContent = sizeData[v];
+}
+
+/* ---------- Agregar a la bolsa (misma bolsa que la tienda) ---------- */
+const bagIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+const checkIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+function resetAdd() { const b = $("add"); b.className = "add"; b.disabled = false; b.innerHTML = bagIcon + "<span>Agregar a la bolsa</span>"; }
+$("add").addEventListener("click", () => {
+  const b = $("add"), s = shirts[current];
+  b.disabled = true; b.className = "add adding"; b.innerHTML = "<span>Agregando…</span>";
+  setTimeout(() => {
+    try {
+      const bag = JSON.parse(localStorage.getItem(bagKey) || "[]");
+      const line = bag.find(l => l.id === s.id && l.size === size);
+      if (line) line.quantity += 1; else bag.push({ id: s.id, size, quantity: 1 });
+      localStorage.setItem(bagKey, JSON.stringify(bag));
+    } catch {}
+    b.className = "add"; b.innerHTML = checkIcon + "<span>Agregada a la bolsa</span>";
+    $("bagLink").classList.add("show");
+    setTimeout(resetAdd, 2200);
+  }, 1100);
+});
+
+/* ---------- Armar controles ---------- */
 shirts.forEach((s, i) => {
   const b = document.createElement("button");
-  b.type = "button";
-  b.textContent = s.team;
-  b.addEventListener("click", () => pick(i));
-  $("picker").append(b);
+  b.type = "button"; b.style.setProperty("--c", s.color); b.setAttribute("aria-label", s.team);
+  b.addEventListener("click", () => i !== current && pick(i));
+  $("swatches").append(b);
 });
-pick(2);
+$("swatches").append(Object.assign(document.createElement("span"), { className:"swatch-name", id:"swatchName" }));
+allSizes.forEach(v => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = v;
+  b.addEventListener("click", () => setSize(v));
+  $("sizes").append(b);
+});
+pick(0, true);
 render();
 </script>
 </body>
