@@ -8,7 +8,14 @@
 :root{--bg:#efebe4;--ink:#1b1a18;--muted:#8d877d;--line:#d9d3c9;--pill:#1b1a18}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",-apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-main{position:relative;width:min(100%,460px);min-height:100svh;margin:auto;padding:0 22px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
+main{position:fixed;z-index:20;left:50%;bottom:0;width:min(100%,460px);max-height:48svh;padding:30px 22px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;box-shadow:0 -14px 40px #0003;transform:translate(-50%,104%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
+body.detail main{transform:translate(-50%,0);visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.stage,.tag,.swatches,.desc,.dash{display:none!important}
+.rail{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+body.detail .rail{transform:translateY(-84px)}
+body.detail .rack-hint{opacity:0}
+main::before{content:"";position:absolute;top:10px;left:50%;width:38px;height:4px;border-radius:4px;background:#0003;transform:translateX(-50%)}
+.turn{border:0;background:none;padding:6px 10px;font-family:inherit;cursor:pointer}
 
 /* Percha: hilo desde el techo, gancho y camiseta colgando */
 .stage{position:relative;height:min(56svh,470px);margin:0 -22px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;perspective:1200px}
@@ -36,7 +43,7 @@ h1{margin:6px 0 0;font-family:"Times New Roman",Georgia,serif;font-weight:400;fo
 .turn b{font-weight:600;color:var(--ink)}
 .turn svg{width:11px;height:11px}
 
-.size-head{display:flex;justify-content:space-between;align-items:baseline;margin-top:24px;font-size:10px;color:var(--muted)}
+.size-head{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:10px;color:var(--muted)}
 .size-head span:first-child{letter-spacing:.22em;color:var(--ink);font-weight:600}
 .sizes{display:flex;justify-content:space-around;margin-top:12px}
 .sizes button{min-width:58px;height:34px;padding:0 14px;border:0;border-radius:99px;background:transparent;color:#6f6a62;font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:background .25s,color .25s}
@@ -75,9 +82,7 @@ h1{margin:6px 0 0;font-family:"Times New Roman",Georgia,serif;font-weight:400;fo
 .marquee{overflow:hidden;background:#3ee35f;color:#0d2a14;font-size:10px;font-weight:800;letter-spacing:.18em;white-space:nowrap;padding:7px 0 calc(7px + env(safe-area-inset-bottom))}
 .marquee div{display:inline-block;animation:marq 22s linear infinite}
 @keyframes marq{to{transform:translateX(-50%)}}
-body.detail .rack{opacity:0;filter:blur(10px);pointer-events:none}
-body:not(.detail) main{visibility:hidden}
-.back-rack{position:absolute;z-index:5;top:16px;left:18px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:#fff8;color:var(--ink);font:inherit;font-size:11px;cursor:pointer}
+.back-rack{position:absolute;z-index:5;top:14px;right:16px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:#fff8;color:var(--ink);font:inherit;font-size:11px;cursor:pointer}
 /* Etiqueta de precio colgando junto a la camiseta */
 .tag{position:absolute;z-index:4;top:20%;left:7%;width:44px;padding:16px 4px 8px;border-radius:4px;background:#1b1a18;color:#fff;text-align:center;font-size:8px;line-height:1.3;transform-origin:50% -18px;animation:tag 3.2s ease-in-out infinite}
 .tag::before{content:"";position:absolute;top:5px;left:50%;width:6px;height:6px;border-radius:50%;background:var(--bg);transform:translateX(-50%)}
@@ -97,7 +102,7 @@ button:focus-visible,.stage:focus-visible{outline:2px solid #3d7bff;outline-offs
   <div class="marquee" aria-hidden="true"><div id="marq"></div></div>
 </div>
 <main>
-  <button class="back-rack" id="backRack" type="button">← Perchero</button>
+  <button class="back-rack" id="backRack" type="button">✕ Cerrar</button>
   <div class="tag" aria-hidden="true">PRECIO<b id="tagPrice">$19.990</b></div>
   <div class="tag tag2" aria-hidden="true">TALLA<b id="tagSize">M</b></div>
   <div class="stage" id="stage" tabindex="0" role="group" aria-label="Camiseta en percha. Desliza para girar">
@@ -115,7 +120,7 @@ button:focus-visible,.stage:focus-visible{outline:2px solid #3d7bff;outline-offs
     <h1 id="title">Argentina</h1>
     <p class="price" id="price">$19.990</p>
     <div class="dash"></div>
-    <span class="turn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><b id="side">Frente</b> · desliza para girar</span>
+    <button class="turn" id="flipBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><b id="side">Frente</b> · toca para girar</button>
   </section>
 
   <div class="size-head"><span>TALLA</span><span id="measure"></span></div>
@@ -486,7 +491,7 @@ shirts.forEach((s, i) => {
   turn.append(cv);
   b.append(turn, Object.assign(document.createElement("span"), { textContent: s.team }));
   const it = { el:b, cv, hook:turn.firstElementChild, idx:i, x:W / 2 + (i - 2) * GAP, px:0, vx:0, vEff:0, aS:0, phi:0, phid:0,
-               cur:-88, base:-64, painted:NaN, pull:false, hover:false, vis:true, cloth:makeCloth() };
+               cur:-88, base:-64, flip:0, painted:NaN, pull:false, hover:false, vis:true, cloth:makeCloth() };
   it.px = it.x;
   b.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") it.hover = true; });
   b.addEventListener("pointerleave", () => (it.hover = false));
@@ -494,11 +499,19 @@ shirts.forEach((s, i) => {
   items.push(it);
   rail.append(b);
 });
+let sel = null;
 function selectItem(it) {
-  if (it.pull) return;
-  it.pull = true; it.el.classList.add("pull");       // se saca del perchero y gira de frente
-  setTimeout(() => { openDetail(it.idx, it.cv); it.pull = false; it.el.classList.remove("pull"); }, 520);
+  if (sel === it) return;
+  if (sel) { sel.pull = false; sel.flip = 0; sel.el.classList.remove("pull"); }
+  sel = it; it.pull = true; it.flip = 0; it.el.classList.add("pull");   // se queda en su percha, se adelanta y gira de frente
+  pick(it.idx); $("side").textContent = "Frente";
+  document.body.classList.add("detail");
 }
+function closeSheet() {
+  document.body.classList.remove("detail");
+  if (sel) { sel.pull = false; sel.flip = 0; sel.el.classList.remove("pull"); sel = null; }
+}
+$("flipBtn").addEventListener("click", () => { if (!sel) return; sel.flip = sel.flip ? 0 : -180; $("side").textContent = sel.flip ? "Espalda" : "Frente"; });
 
 /* --- arrastre: una percha (empuja a las vecinas) o el riel entero --- */
 let grab = null, panning = false, ptr = null;
@@ -536,6 +549,7 @@ const release = e => {
   if (!ptr || e.pointerId !== ptr.id) return;
   const tap = !ptr.moved, v = clamp(ptr.v, -2600, 2600);
   if (grab) { if (tap) selectItem(grab); else grab.vx = v; }
+  else if (tap && sel) closeSheet();
   else if (panning && !tap) items.forEach(q => (q.vx = v));
   grab = null; panning = false; ptr = null; railWrap.classList.remove("grabbing");
 };
@@ -579,7 +593,7 @@ function tick(now) {
   const dt = Math.min(1 / 30, Math.max(1 / 240, ((now || performance.now()) - (tick.last || now)) / 1000 || 1 / 60));
   tick.last = now; clock += dt;
   const inDetail = document.body.classList.contains("detail");
-  if (!inDetail) stepRack(dt);
+  stepRack(dt);
   const mid = W / 2;
   for (const it of items) {
     const d = Math.abs(it.x - mid), t = Math.min(1, d / 150);
@@ -587,23 +601,11 @@ function tick(now) {
     it.base = -t * 64;
     it.el.style.transform = `translate3d(${(it.x - 85).toFixed(2)}px,0,0) rotate(${it.phi.toFixed(4)}rad)`;
     if (!it.vis) continue;
-    const tg = (it.pull || it.hover ? 0 : it.base) - clamp(it.vEff * .012, -10, 10), diff = tg - it.cur;
+    const tg = (it.pull ? it.flip : it.hover ? 0 : it.base) - clamp(it.vEff * .012, -10, 10), diff = tg - it.cur;
     it.cur = Math.abs(diff) > .04 ? it.cur + diff * Math.min(1, dt * 9) : tg;
     it.el.style.zIndex = String(100 - Math.round(d / 8));
     it.el.style.setProperty("--o", (1 - t).toFixed(2));
-    if (!inDetail) { paint(it.cv, it.idx, it.cur, it.cloth); hookTurn(it.hook, it.cur); }
-  }
-  if (inDetail) {
-    if (!dragging) {                                   // resorte: queda de frente o de espalda con un pequeño rebote
-      vel = (vel + (angle - shown) * .10) * .80; shown += vel;
-      if (Math.abs(angle - shown) < .05 && Math.abs(vel) < .05) { shown = angle; vel = 0; }
-    }
-    const w = (shown - prevShown) / dt; shownVel += (w - shownVel) * Math.min(1, dt * 20);
-    const alpha = (w - (stepRack.pw || 0)) / dt; stepRack.pw = w;
-    prevShown = shown;
-    stepCloth(detailCloth, dt, clamp(-alpha * .0035, -40, 40), shownVel * .004, Math.sin(clock * .9) * 4);
-    sizeDetail(); paint(shirtCv, current, shown, detailCloth); hookTurn(hook, shown, "translateX(-50%) ");
-    const a = ((shown % 360) + 360) % 360; $("side").textContent = a > 90 && a < 270 ? "Espalda" : "Frente";
+    paint(it.cv, it.idx, it.cur, it.cloth); hookTurn(it.hook, it.cur);
   }
   dirty = false;
   requestAnimationFrame(tick);
@@ -614,21 +616,8 @@ shirts.forEach(s => loadImg(backUrl(s)));
 requestAnimationFrame(t => { $("rack").classList.remove("intro"); tick(t); });
 $("marq").textContent = "YO VIVO EL FÚTBOL · NUEVA COLECCIÓN · SELECCIONES · ENVÍO GRATIS EN LA RM · ".repeat(6);
 
-// La camiseta tocada "vuela" desde el perchero hasta el centro (técnica FLIP).
-function openDetail(i, from) {
-  if (i !== current) pick(i);
-  document.body.classList.add("detail");
-  const a = from.getBoundingClientRect(), z = hang.getBoundingClientRect();
-  const dx = a.left + a.width / 2 - (z.left + z.width / 2), dy = a.top - z.top, k = a.width / z.width;
-  hang.classList.remove("sway");
-  hang.animate([
-    { transform: `translateX(-50%) translate(${dx}px,${dy}px) scale(${k})` },
-    { transform: "translateX(-50%)" }
-  ], { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)" });
-  scrollTo(0, 0); dirty = true; lastShown = NaN;
-}
-$("backRack").addEventListener("click", () => document.body.classList.remove("detail"));
-addEventListener("keydown", e => { if (e.key === "Escape") document.body.classList.remove("detail"); });
+$("backRack").addEventListener("click", closeSheet);
+addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 pick(0, true);
 </script>
 </body>
