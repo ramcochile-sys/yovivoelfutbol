@@ -939,6 +939,7 @@ export default {
         page.headers.set("Vercel-CDN-Cache-Control", "max-age=60, stale-while-revalidate=86400");
         return page;
       }
+      if (pathname === "/percha") return html(percha);
       if (pathname === "/admin/setup") {
         return await setupAdmins(request, env, url);
       }

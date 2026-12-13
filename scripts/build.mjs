@@ -40,6 +40,7 @@ const constants = {
     .replace("/* ORDER_PRICING */", () => pricing + "\n" + shipping)
     // Carrusel principal: textos y camisetas desde storefront/banners.json
     .replace("/* BANNERS_DATA */ null", () => JSON.stringify(JSON.parse(banners)).replace(/</g, "\\u003c")),
+  percha: await read("storefront/prototipo-percha.html"),
   admin: await read("Pasion-Futbol-1/worker/admin.html"),
   login: await read("Pasion-Futbol-1/worker/login.html")
 };
